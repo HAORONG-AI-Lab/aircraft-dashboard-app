@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { Lock, Pause, Play, RotateCcw } from 'lucide-react';
 import { CanvasPFD } from '../components/CanvasPFD';
+import { PackagePFD } from '../components/PackagePFD';
 import {
   Button,
   Card,
@@ -126,6 +128,7 @@ export function A429Page({
   readOnly?: boolean;
   onRequireLogin?: () => void;
 } = {}) {
+  const [renderer, setRenderer] = useState<'package' | 'canvas'>('package');
   const { a429, track } = useTelemetryStore(
     useShallow((s) => ({ a429: s.a429, track: s.track })),
   );
@@ -190,12 +193,21 @@ export function A429Page({
             size="sm"
             title="Primary Flight Display (ARINC 429)"
             trailing={
-              <span className="font-mono text-xs tabular-nums text-muted">
-                FD1 · AP1 · A/THR · 60fps
-              </span>
+              <SegmentedControl
+                value={renderer}
+                onChange={setRenderer}
+                options={[
+                  { value: 'package', label: 'a429-flight-display' },
+                  { value: 'canvas', label: 'Canvas 60fps' },
+                ]}
+              />
             }
           />
-          <CanvasPFD flight={flight} />
+          {renderer === 'package' ? (
+            <PackagePFD flight={flight} />
+          ) : (
+            <CanvasPFD flight={flight} />
+          )}
         </Card>
 
         <Card delayIndex={2} className="flex flex-col justify-between gap-4">

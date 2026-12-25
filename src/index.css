@@ -1,3 +1,5 @@
+@layer a429, theme, base, components, utilities;
+@import "a429-flight-display/style.css" layer(a429);
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));

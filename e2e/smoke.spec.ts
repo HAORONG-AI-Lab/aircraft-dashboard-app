@@ -13,6 +13,7 @@ test('overview -> A429 PFD -> sign in -> cabin toggle', async ({ page }) => {
 
   await page.getByRole('button', { name: 'A429 PFD' }).click();
   await expect(page.getByRole('heading', { name: 'A429 PFD' })).toBeVisible();
+  await page.waitForTimeout(400);
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '02-a429-pfd.png') });
 
   await page.getByRole('button', { name: 'Crew Sign In' }).click();

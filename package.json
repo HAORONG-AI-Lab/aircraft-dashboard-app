@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@tauri-apps/api": "~2.11.0",
+    "a429-flight-display": "^1.0.10",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

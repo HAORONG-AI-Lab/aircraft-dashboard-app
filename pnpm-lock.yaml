@@ -11,6 +11,9 @@ importers:
       '@tauri-apps/api':
         specifier: ~2.11.0
         version: 2.11.1
+      a429-flight-display:
+        specifier: ^1.0.10
+        version: 1.0.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react:
         specifier: ^1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
@@ -1083,6 +1086,12 @@ packages:
     resolution: {integrity: sha512-VFgy7LafoNyz55BG+7CK0fHTaplhimu4my0GZOKmHFO6p/J0t4KXPwh2dxUKgKsobzrUTANxzGCzyXLYyXjw7A==}
     cpu: [x64]
     os: [win32]
+
+  a429-flight-display@1.0.10:
+    resolution: {integrity: sha512-vnyeaOIRQS/7rXUEc3aMvkimcZuGF1TLrhBORQ7+2vQ/rSFk6NiMmYd5uZmmVhrUcwgd0xMVpVEkKP2uXVQruA==}
+    peerDependencies:
+      react: '>=16.8.0'
+      react-dom: '>=16.8.0'
 
   ansi-regex@5.0.1:
     resolution: {integrity: sha512-quJQXlTSUGL2LH9SUXo8VwsY4soanhgo6LNSm84E1LBcE8s3O0wpdiRzyR9z/ZZJMlMWv37qOOb9pdJlMUEKFQ==}
@@ -2350,6 +2359,11 @@ snapshots:
 
   '@yuku-toolchain/win32-x64@0.30.2':
     optional: true
+
+  a429-flight-display@1.0.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+    dependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   ansi-regex@5.0.1: {}
 
