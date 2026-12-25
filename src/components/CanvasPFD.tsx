@@ -37,11 +37,25 @@ export function CanvasPFD({ flight }: Props) {
     };
 
     let rafId = 0;
+    const LOGICAL_W = 680;
+    const LOGICAL_H = 322;
 
     const readVar = (styles: CSSStyleDeclaration, name: string, fallback: string) =>
       styles.getPropertyValue(name).trim() || fallback;
 
     const draw = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const rect = canvas.getBoundingClientRect();
+      const displayW = Math.max(LOGICAL_W, rect.width || LOGICAL_W);
+      const targetW = Math.round(displayW * dpr);
+      const targetH = Math.round(displayW * (LOGICAL_H / LOGICAL_W) * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      const scale = targetW / LOGICAL_W;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
       const target = targetRef.current;
       const alpha = 0.14; // silky 60fps damping over 10Hz updates
 
@@ -74,8 +88,8 @@ export function CanvasPFD({ flight }: Props) {
       const green = readVar(styles, '--ds-green', '#1e8e3e');
       const amber = readVar(styles, '--ds-amber', '#f9ab00');
 
-      const w = canvas.width;
-      const h = canvas.height;
+      const w = LOGICAL_W;
+      const h = LOGICAL_H;
       const mono = '600 12px ui-monospace, "SF Mono", "Spline Sans Mono", monospace';
       const monoSm = '500 11px ui-monospace, "SF Mono", "Spline Sans Mono", monospace';
 

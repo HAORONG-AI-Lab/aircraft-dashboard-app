@@ -30,6 +30,8 @@ test('overview -> A429 PFD -> sign in -> cabin toggle', async ({ page }) => {
   const after = await firstSwitch.getAttribute('aria-checked');
   expect(after).not.toBe(before);
 
+  await page.getByRole('button', { name: 'Increase temperature' }).first().click();
+
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '03-cabin.png') });
 
   await page.getByRole('button', { name: 'Network' }).click();
