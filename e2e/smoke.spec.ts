@@ -31,4 +31,10 @@ test('overview -> A429 PFD -> sign in -> cabin toggle', async ({ page }) => {
   expect(after).not.toBe(before);
 
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '03-cabin.png') });
+
+  await page.getByRole('button', { name: 'Network' }).click();
+  await expect(page.getByRole('heading', { name: 'OpenWrt Network' })).toBeVisible();
+  await expect(page.getByText('System Identity & Time (uci/system)')).toBeVisible();
+  await expect(page.getByText('Firewall Traffic Rules (uci/firewall)')).toBeVisible();
+  await page.screenshot({ path: path.join(EVIDENCE_DIR, '04-network.png') });
 });

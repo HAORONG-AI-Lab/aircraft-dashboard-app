@@ -9,6 +9,9 @@ const wsTarget = apiTarget.replace(/^http/, 'ws');
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   clearScreen: false,
+  test: {
+    include: ['src/**/*.test.{ts,tsx}'],
+  },
   server: {
     port: 5173,
     strictPort: true,
