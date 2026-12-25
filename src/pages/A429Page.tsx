@@ -128,7 +128,7 @@ export function A429Page({
   readOnly?: boolean;
   onRequireLogin?: () => void;
 } = {}) {
-  const [renderer, setRenderer] = useState<'package' | 'canvas'>('package');
+  const [renderer, setRenderer] = useState<'package' | 'canvas'>('canvas');
   const { a429, track } = useTelemetryStore(
     useShallow((s) => ({ a429: s.a429, track: s.track })),
   );
@@ -197,8 +197,8 @@ export function A429Page({
                 value={renderer}
                 onChange={setRenderer}
                 options={[
-                  { value: 'package', label: 'a429-flight-display' },
                   { value: 'canvas', label: 'Canvas 60fps' },
+                  { value: 'package', label: 'a429-flight-display' },
                 ]}
               />
             }
