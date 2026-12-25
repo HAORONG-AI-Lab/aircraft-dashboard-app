@@ -323,12 +323,18 @@ export const useDashboardStore = create<DashboardState>((set, get) => {
 
     updateUciOption: async (pkg, sectionId, options) => {
       const prevPkg = get().uci[pkg];
+      const matched = prevPkg?.sections.find(
+        (sec) => sec.uuid === sectionId || sec.name === sectionId,
+      );
+      const wireSectionId = matched?.name || sectionId;
       // Optimistic local update for snappy feedback
       set((s) => {
         const target = s.uci[pkg];
         if (!target) return s;
         const sections = target.sections.map((sec) =>
-          sec.uuid === sectionId ? { ...sec, options: { ...sec.options, ...options } } : sec,
+          sec.uuid === sectionId || sec.name === sectionId
+            ? { ...sec, options: { ...sec.options, ...options } }
+            : sec,
         );
         return { uci: { ...s.uci, [pkg]: { ...target, sections } } };
       });
@@ -339,7 +345,7 @@ export const useDashboardStore = create<DashboardState>((set, get) => {
       const token = get().token;
       try {
         const res = await fetch(
-          `${base}/api/uci/${encodeURIComponent(pkg)}/${encodeURIComponent(sectionId)}`,
+          `${base}/api/uci/${encodeURIComponent(pkg)}/${encodeURIComponent(wireSectionId)}`,
           {
             method: 'PATCH',
             headers: authHeaders(token),
