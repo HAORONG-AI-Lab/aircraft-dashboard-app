@@ -47,7 +47,21 @@ jobs:
         with:
           tagName: v__VERSION__
           releaseName: 'Aircraft Dashboard v__VERSION__'
-          releaseBody: 'Automated macOS (Apple Silicon) Tauri v2 build.'
+          releaseBody: |
+            ## Aircraft Dashboard v__VERSION__ (macOS Apple Silicon)
+
+            Cross-platform Tauri v2 + React 19 client for the Aircraft Control Dashboard backend (Raspberry Pi 4B / OpenWrt 25.12.7).
+
+            ### Highlights
+            - 60fps Canvas Primary Flight Display (PFD) with damped 10Hz ARINC 429 telemetry, colour-coded 32-bit word inspector, and live GPS flight track
+            - Event-driven UCI configuration management (`req_id` optimistic updates, `uci_updated` confirmation, `uci_ack` rollback with toast feedback)
+            - End-to-end TypeScript contracts synced from `li000592/aircraft-dashboard` and validated with Zod
+            - Unified light & dark cockpit theme (Material 3 tonal design tokens)
+            - Standalone demo mode (`10Hz` simulated telemetry) for offline previews
+
+            ### Installation (macOS)
+            1. Download the `.dmg` artifact below and drag **Aircraft Dashboard** to `/Applications`.
+            2. This build is unsigned; on first launch, allow it under **System Settings → Privacy & Security → Open Anyway**.
           releaseDraft: false
           prerelease: false
           args: --target aarch64-apple-darwin --bundles dmg
