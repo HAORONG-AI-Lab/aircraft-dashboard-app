@@ -20,3 +20,4 @@ src-tauri/gen/
 .guardrails/evidence/
 .guardrails/verify-state.json
 .guardrails/verify-launch.log
+.guardrails/log.jsonl

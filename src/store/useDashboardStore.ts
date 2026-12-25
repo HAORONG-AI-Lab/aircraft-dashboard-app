@@ -71,6 +71,7 @@ interface DashboardState {
   token: string | null;
   user: UserInfo | null;
   uci: Record<string, UciPackage>;
+  pendingUciCount: number;
   stats: SystemStats | null;
   mqttLogs: MqttLogEntry[];
   toast: ToastMessage | null;
@@ -168,6 +169,7 @@ export const useDashboardStore = create<DashboardState>((set, get) => {
     token: savedToken,
     user: null,
     uci: IS_DEMO_ONLY ? structuredClone(DEMO_UCI) : {},
+    pendingUciCount: 0,
     stats: IS_DEMO_ONLY ? DEMO_SYSTEM_STATS : null,
     mqttLogs: IS_DEMO_ONLY ? DEMO_MQTT_LOGS : [],
     toast: null,
@@ -368,12 +370,14 @@ export const useDashboardStore = create<DashboardState>((set, get) => {
             const pending = pendingUciMutations.get(reqId);
             if (!pending) return;
             pendingUciMutations.delete(reqId);
-            if (pending.prevPkg) {
-              set((s) => ({ uci: { ...s.uci, [pending.pkg]: pending.prevPkg! } }));
-            }
+            set((s) => ({
+              pendingUciCount: pendingUciMutations.size,
+              ...(pending.prevPkg ? { uci: { ...s.uci, [pending.pkg]: pending.prevPkg } } : {}),
+            }));
             get().showToast('error', `Timed out waiting for ${pending.pkg} ACK. Changes reverted.`);
           }, 5000);
           pendingUciMutations.set(reqId, { pkg, prevPkg, timer });
+          set({ pendingUciCount: pendingUciMutations.size });
           return true;
         }
         // Fallback (200 OK local dev mode): merge authoritative updated section directly
@@ -565,13 +569,16 @@ export const useDashboardStore = create<DashboardState>((set, get) => {
                 clearTimeout(pending.timer);
                 pendingUciMutations.delete(evt.data.req_id);
                 if (!evt.data.ok) {
-                  if (pending.prevPkg) {
-                    set((s) => ({ uci: { ...s.uci, [pending.pkg]: pending.prevPkg! } }));
-                  }
+                  set((s) => ({
+                    pendingUciCount: pendingUciMutations.size,
+                    ...(pending.prevPkg ? { uci: { ...s.uci, [pending.pkg]: pending.prevPkg } } : {}),
+                  }));
                   get().showToast(
                     'error',
                     evt.data.error || `Failed to commit ${evt.data.pkg} to UCI.`,
                   );
+                } else {
+                  set({ pendingUciCount: pendingUciMutations.size });
                 }
               }
             } else if (evt.type === 'system_stats') {

@@ -79,6 +79,7 @@ export function App() {
     theme,
     toggleTheme,
     wsConnected,
+    pendingUciCount,
     demoMode,
     user,
     toast,
@@ -97,6 +98,7 @@ export function App() {
       theme: s.theme,
       toggleTheme: s.toggleTheme,
       wsConnected: s.wsConnected,
+      pendingUciCount: s.pendingUciCount,
       demoMode: s.demoMode,
       user: s.user,
       toast: s.toast,
@@ -287,6 +289,11 @@ export function App() {
           </div>
 
           <div className="flex shrink-0 items-center gap-2.5">
+            {pendingUciCount > 0 && (
+              <StatusPill tone="warning" pulse>
+                {pendingUciCount === 1 ? 'Syncing UCI' : `Syncing ${pendingUciCount} UCI`}
+              </StatusPill>
+            )}
             {!sidebarOpen && (
               <StatusPill
                 tone={wsConnected ? 'success' : demoMode ? 'warning' : 'error'}
