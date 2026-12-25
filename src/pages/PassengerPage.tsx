@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
+  BatteryCharging,
   Bell,
   BellOff,
   Compass,
@@ -15,8 +16,10 @@ import {
   SkipBack,
   SkipForward,
   Sun,
+  Tablet,
   Thermometer,
   Volume2,
+  Wifi,
   Wind,
 } from 'lucide-react';
 import { useShallow } from 'zustand/react/shallow';
@@ -134,6 +137,10 @@ export function PassengerPage({
   );
 
   const [section, setSection] = useState<'cabin' | 'map' | 'media'>('cabin');
+  const [ipadFrame, setIpadFrame] = useState(true);
+  const [clockText, setClockText] = useState(() =>
+    new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+  );
   const [activeMood, setActiveMood] = useState<MoodId>('cruise');
   const [crewCall, setCrewCall] = useState(false);
   const [dnd, setDnd] = useState(false);
@@ -148,6 +155,13 @@ export function PassengerPage({
   const [isPlaying, setIsPlaying] = useState(true);
   const [trackIndex, setTrackIndex] = useState(0);
   const [volume, setVolume] = useState(55);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setClockText(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+    }, 30000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const lights = uci.lights?.sections ?? [];
   const acZones = uci.ac?.sections ?? [];
@@ -208,10 +222,31 @@ export function PassengerPage({
     showToast('success', `All window shades ${state}`);
   };
 
-  return (
-    <div className="min-h-screen w-full bg-canvas text-on-canvas">
+  const cabinContent = (
+    <div
+      className={`w-full bg-canvas text-on-canvas select-none touch-manipulation ${
+        ipadFrame ? 'flex h-full flex-col overflow-hidden' : 'min-h-screen'
+      }`}
+    >
+      {/* iPadOS Status Bar (shown only inside iPad Frame preview) */}
+      {ipadFrame && (
+        <div className="hidden lg:flex h-7 shrink-0 items-center justify-between bg-surface/90 px-6 text-[11px] font-semibold text-on-surface border-b border-border/50">
+          <div className="flex items-center gap-2">
+            <span className="font-mono tabular-nums">{clockText}</span>
+            <span className="text-muted">·</span>
+            <span className="text-muted">Cabin-CMS</span>
+          </div>
+          <div className="flex items-center gap-2 text-on-surface">
+            <Wifi className="h-3.5 w-3.5 text-primary" />
+            <span className="text-[10px] font-medium">SATCOM</span>
+            <BatteryCharging className="h-4 w-4 text-system-green" />
+            <span className="font-mono text-[10px] tabular-nums">94%</span>
+          </div>
+        </div>
+      )}
+
       {/* Minimal Cabin CMS Header */}
-      <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-border bg-surface/90 px-4 backdrop-blur-md sm:px-8">
+      <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-border bg-surface/90 px-4 backdrop-blur-md sm:px-6">
         <div className="flex items-center gap-3 min-w-0">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-tint text-on-primary-tint">
             <Plane className="h-4 w-4" />
@@ -241,6 +276,16 @@ export function PassengerPage({
         </div>
 
         <div className="flex items-center gap-2">
+          <Button
+            variant={ipadFrame ? 'primary' : 'subtle'}
+            size="sm"
+            className="hidden lg:inline-flex"
+            onClick={() => setIpadFrame((v) => !v)}
+            title="Toggle iPad Frame Preview"
+          >
+            <Tablet className="h-3.5 w-3.5" />
+            iPad
+          </Button>
           <IconButton aria-label="Toggle Theme" onClick={toggleTheme} title="Toggle Light/Dark">
             {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
           </IconButton>
@@ -251,7 +296,11 @@ export function PassengerPage({
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-8">
+      <main
+        className={`mx-auto w-full max-w-6xl space-y-6 px-4 py-6 sm:px-6 ${
+          ipadFrame ? 'flex-1 overflow-y-auto' : ''
+        }`}
+      >
         {/* Live Flight Summary Banner */}
         <Card className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-5 items-center">
           <div className="col-span-2 sm:col-span-4 lg:col-span-1 flex flex-col gap-1">
@@ -697,6 +746,33 @@ export function PassengerPage({
           </Card>
         )}
       </main>
+
+      {/* iPadOS Home Indicator */}
+      {ipadFrame && (
+        <div className="hidden lg:flex h-5 shrink-0 items-center justify-center bg-canvas">
+          <div className="h-1 w-36 rounded-full bg-on-surface/25" />
+        </div>
+      )}
+    </div>
+  );
+
+  if (!ipadFrame) {
+    return cabinContent;
+  }
+
+  return (
+    <div className="flex min-h-screen w-full items-center justify-center bg-canvas lg:bg-[#e5e9f0] lg:dark:bg-[#0f1115] lg:p-6">
+      {/* Authentic iPad Landscape Bezel (only visible on lg+ screens) */}
+      <div className="relative w-full lg:max-w-[1120px] lg:h-[min(86vh,760px)] lg:rounded-[40px] lg:bg-[#1a1c20] lg:p-4 lg:shadow-[0_28px_70px_-15px_rgba(0,0,0,0.45)] lg:ring-1 lg:ring-white/15">
+        {/* Landscape Front Camera dot */}
+        <span
+          aria-hidden="true"
+          className="hidden lg:block absolute left-1.5 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-[#2c3038] ring-1 ring-white/10"
+        />
+        <div className="h-full w-full overflow-hidden lg:rounded-[26px] lg:ring-1 lg:ring-black/30">
+          {cabinContent}
+        </div>
+      </div>
     </div>
   );
 }
