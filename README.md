@@ -26,11 +26,35 @@ pnpm dev:pi       # Connect to Raspberry Pi (https://192.168.1.1:3000)
 pnpm tauri:dev    # Launch native Tauri v2 desktop app
 ```
 
-## Build & Verify
+## Building the App
+
+### Web SPA (static assets for OpenWrt)
+```bash
+pnpm build        # tsc --noEmit && vite build -> dist/
+```
+
+### Desktop App (Tauri v2)
+Prerequisites: [Rust](https://rustup.rs/) `1.86+` and platform Tauri prerequisites (Xcode Command Line Tools on macOS; WebView2 on Windows; `libwebkit2gtk-4.1-dev` on Linux).
 
 ```bash
-pnpm build        # tsc --noEmit && vite build
-pnpm lint         # vp lint
+# Build native installer / bundle for the current platform
+pnpm tauri build
+
+# Apple Silicon macOS .dmg specifically (matches GitHub Release workflow)
+pnpm tauri build --target aarch64-apple-darwin --bundles dmg
+```
+
+Output is written under `src-tauri/target/release/bundle/`. On macOS, unsigned builds require **System Settings → Privacy & Security → Open Anyway** on first launch.
+
+Prebuilt macOS `.dmg` releases are also published automatically on `v*` tags under [GitHub Releases](https://github.com/li000592/aircraft-dashboard-app/releases).
+
+## Tests & Verification
+
+```bash
+pnpm lint             # vp lint (oxlint)
+npx vp test run       # Unit tests (Vitest built into Vite+)
+pnpm test:e2e         # Playwright E2E smoke test + screenshots in .guardrails/evidence/
+pnpm verify:doctor    # Check harness health & feature map
 ```
 
 ## Syncing Backend Contracts
