@@ -38,7 +38,7 @@ export function CanvasPFD({ flight }: Props) {
 
     let rafId = 0;
     const LOGICAL_W = 680;
-    const LOGICAL_H = 322;
+    const LOGICAL_H = 372;
 
     const readVar = (styles: CSSStyleDeclaration, name: string, fallback: string) =>
       styles.getPropertyValue(name).trim() || fallback;
@@ -162,17 +162,47 @@ export function CanvasPFD({ flight }: Props) {
       }
       ctx.restore();
 
-      // Bank arc
+      // FMA top mode strip
+      ctx.fillStyle = 'rgba(0,0,0,0.28)';
+      ctx.fillRect(hx, hy, hw, 22);
+      ctx.font = '700 10px ui-monospace, "SF Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#6dd58c';
+      ctx.fillText('SPD  A/THR', hx + hw * 0.2, hy + 14);
+      ctx.fillText('HDG  NAV', hx + hw * 0.5, hy + 14);
+      ctx.fillText('ALT  AP1', hx + hw * 0.8, hy + 14);
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(hx + hw * 0.35, hy + 3);
+      ctx.lineTo(hx + hw * 0.35, hy + 19);
+      ctx.moveTo(hx + hw * 0.65, hy + 3);
+      ctx.lineTo(hx + hw * 0.65, hy + 19);
+      ctx.stroke();
+
+      // Bank arc + tick marks (±10, ±20, ±30, ±45, ±60)
+      const bankR = 92;
       ctx.strokeStyle = 'rgba(255,255,255,0.72)';
       ctx.lineWidth = 1.25;
       ctx.beginPath();
-      ctx.arc(hcx, hcy, 96, (-120 * Math.PI) / 180, (-60 * Math.PI) / 180);
+      ctx.arc(hcx, hcy, bankR, (-150 * Math.PI) / 180, (-30 * Math.PI) / 180);
       ctx.stroke();
-      ctx.fillStyle = '#ffffff';
+      for (const deg of [-60, -45, -30, -20, -10, 0, 10, 20, 30, 45, 60]) {
+        const ang = ((-90 + deg) * Math.PI) / 180;
+        const len = deg % 30 === 0 ? 9 : deg === 45 || deg === -45 ? 7 : 5;
+        ctx.strokeStyle = deg === 0 ? reticleCol : 'rgba(255,255,255,0.85)';
+        ctx.lineWidth = deg % 30 === 0 ? 1.8 : 1.2;
+        ctx.beginPath();
+        ctx.moveTo(hcx + Math.cos(ang) * bankR, hcy + Math.sin(ang) * bankR);
+        ctx.lineTo(hcx + Math.cos(ang) * (bankR + len), hcy + Math.sin(ang) * (bankR + len));
+        ctx.stroke();
+      }
+      // Fixed top triangle
+      ctx.fillStyle = reticleCol;
       ctx.beginPath();
-      ctx.moveTo(hcx, hy + 14);
-      ctx.lineTo(hcx - 5, hy + 23);
-      ctx.lineTo(hcx + 5, hy + 23);
+      ctx.moveTo(hcx, hcy - bankR + 1);
+      ctx.lineTo(hcx - 5, hcy - bankR + 10);
+      ctx.lineTo(hcx + 5, hcy - bankR + 10);
       ctx.closePath();
       ctx.fill();
 
@@ -223,6 +253,17 @@ export function CanvasPFD({ flight }: Props) {
       ctx.beginPath();
       ctx.roundRect(sx, sy, sw, sh, 12);
       ctx.clip();
+      // Color-coded airspeed operating envelope bar (green / amber / red)
+      const bandX = sx + sw - 6;
+      const spdBandGrad = ctx.createLinearGradient(0, sy + 8, 0, sy + sh - 8);
+      spdBandGrad.addColorStop(0, '#d93025');
+      spdBandGrad.addColorStop(0.18, '#f9ab00');
+      spdBandGrad.addColorStop(0.32, '#1e8e3e');
+      spdBandGrad.addColorStop(0.85, '#1e8e3e');
+      spdBandGrad.addColorStop(1, '#f9ab00');
+      ctx.fillStyle = spdBandGrad;
+      ctx.fillRect(bandX, sy + 8, 4, sh - 16);
+
       ctx.font = mono;
       ctx.fillStyle = textMuted;
       ctx.textAlign = 'right';
@@ -380,6 +421,40 @@ export function CanvasPFD({ flight }: Props) {
       ctx.textAlign = 'center';
       ctx.fillText(`${String(Math.round(smooth.heading) % 360).padStart(3, '0')}°`, hcx, hdy + 23);
 
+      // --- 5. Bottom Avionics Data Bar (v2) ---
+      const barY = hdy + 48;
+      const pills: { label: string; value: string; color: string }[] = [
+        { label: 'MACH', value: target.mach.toFixed(3), color: blue },
+        { label: 'GS', value: `${Math.round(target.ground_speed)} KT`, color: green },
+        {
+          label: 'V/S',
+          value: `${target.vertical_speed >= 0 ? '+' : ''}${Math.round(target.vertical_speed)} FPM`,
+          color: Math.abs(target.vertical_speed) > 100 ? amber : textMain,
+        },
+        { label: 'PHASE', value: target.phase.toUpperCase(), color: blue },
+      ];
+      const pillGap = 10;
+      const totalBarW = w - 32;
+      const pillW = (totalBarW - pillGap * (pills.length - 1)) / pills.length;
+      pills.forEach((p, idx) => {
+        const px = 16 + idx * (pillW + pillGap);
+        ctx.fillStyle = tapeBg;
+        ctx.beginPath();
+        ctx.roundRect(px, barY, pillW, 34, 10);
+        ctx.fill();
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.font = '600 10px ui-monospace, "SF Mono", monospace';
+        ctx.fillStyle = textMuted;
+        ctx.textAlign = 'left';
+        ctx.fillText(p.label, px + 10, barY + 21);
+        ctx.font = '700 12px ui-monospace, "SF Mono", monospace';
+        ctx.fillStyle = p.color;
+        ctx.textAlign = 'right';
+        ctx.fillText(p.value, px + pillW - 10, barY + 21);
+      });
+
       rafId = requestAnimationFrame(draw);
     };
 
@@ -391,7 +466,7 @@ export function CanvasPFD({ flight }: Props) {
     <canvas
       ref={canvasRef}
       width={680}
-      height={322}
+      height={372}
       className="block h-auto w-full rounded-[18px]"
       aria-label="Primary Flight Display"
     />

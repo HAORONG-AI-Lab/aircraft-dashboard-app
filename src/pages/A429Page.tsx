@@ -1,7 +1,12 @@
-import { useState } from 'react';
-import { Lock, Pause, Play, RotateCcw } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Lock, Pause, Play, Radio, RotateCcw } from 'lucide-react';
 import { CanvasPFD } from '../components/CanvasPFD';
 import { PackagePFD } from '../components/PackagePFD';
+import {
+  A429_SCENARIOS,
+  A429ScenarioId,
+  applyA429Scenario,
+} from '../data/a429Scenarios';
 import {
   Button,
   Card,
@@ -129,12 +134,25 @@ export function A429Page({
   onRequireLogin?: () => void;
 } = {}) {
   const [renderer, setRenderer] = useState<'package' | 'canvas'>('canvas');
+  const [scenario, setScenario] = useState<A429ScenarioId>('live');
+  const [simTick, setSimTick] = useState(0);
   const { a429, track } = useTelemetryStore(
     useShallow((s) => ({ a429: s.a429, track: s.track })),
   );
   const sendA429Command = useDashboardStore((s) => s.sendA429Command);
 
-  if (!a429) {
+  useEffect(() => {
+    if (scenario === 'live') return;
+    const id = window.setInterval(() => setSimTick((t) => t + 0.1), 100);
+    return () => window.clearInterval(id);
+  }, [scenario]);
+
+  const effectiveFrame = useMemo(
+    () => (a429 ? applyA429Scenario(a429, scenario, simTick) : null),
+    [a429, scenario, simTick],
+  );
+
+  if (!effectiveFrame) {
     return (
       <Card className="p-10 text-center text-sm text-muted">
         Waiting for ARINC 429 telemetry stream...
@@ -142,7 +160,9 @@ export function A429Page({
     );
   }
 
-  const { flight, words } = a429;
+  const { flight, words } = effectiveFrame;
+  const activeScenarioMeta = A429_SCENARIOS.find((p) => p.id === scenario) ?? A429_SCENARIOS[0];
+  const faultCount = words.filter((w) => !w.parity_ok).length;
 
   const runCmd = (
     cmd: { action: 'pause' | 'resume' | 'reset' } | { action: 'set_phase'; phase: FlightPhase },
@@ -151,38 +171,93 @@ export function A429Page({
       onRequireLogin?.();
       return;
     }
+    if (cmd.action === 'reset') {
+      setScenario('live');
+    } else if (cmd.action === 'set_phase' && scenario !== 'live') {
+      setScenario('live');
+    }
     sendA429Command(cmd);
   };
 
   return (
     <div className="space-y-5">
-      {/* Phase Control Bar */}
-      <Card padding="sm" delayIndex={0} className="flex flex-wrap items-center justify-between gap-3">
-        <div className="overflow-x-auto">
-          <SegmentedControl
-            options={PHASE_OPTIONS}
-            value={flight.phase}
-            onChange={(phase) => runCmd({ action: 'set_phase', phase })}
-          />
+      {/* a429-sim Control & Scenario Panel */}
+      <Card padding="sm" delayIndex={0} className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2.5 overflow-x-auto">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-subtle px-2.5 py-1 text-xs font-semibold text-on-surface">
+              <Radio className="h-3.5 w-3.5 text-primary" />
+              a429-sim
+            </span>
+            <SegmentedControl
+              options={PHASE_OPTIONS}
+              value={flight.phase}
+              onChange={(phase) => runCmd({ action: 'set_phase', phase })}
+            />
+          </div>
+          <div className="flex items-center gap-2">
+            <StatusPill
+              tone={scenario === 'live' ? 'success' : activeScenarioMeta.tone === 'error' ? 'error' : 'warning'}
+              dot={scenario === 'live'}
+            >
+              {scenario === 'live' ? 'Backend Live' : `UI Sim: ${activeScenarioMeta.label}`}
+            </StatusPill>
+            {readOnly && (
+              <StatusPill tone="neutral" dot={false}>
+                <Lock className="h-3 w-3" /> Read-only
+              </StatusPill>
+            )}
+            <Button
+              variant="subtle"
+              size="sm"
+              onClick={() => runCmd({ action: flight.paused ? 'resume' : 'pause' })}
+            >
+              {flight.paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+              {flight.paused ? 'Resume' : 'Pause'}
+            </Button>
+            <Button variant="subtle" size="sm" onClick={() => runCmd({ action: 'reset' })}>
+              <RotateCcw className="h-3.5 w-3.5" />
+              Reset
+            </Button>
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          {readOnly && (
-            <StatusPill tone="neutral" dot={false}>
-              <Lock className="h-3 w-3" /> Read-only
+
+        <div className="flex flex-wrap items-center gap-2 border-t border-border pt-2.5">
+          <span className="text-[11px] font-semibold uppercase tracking-wide text-muted mr-1">
+            Scenarios
+          </span>
+          {A429_SCENARIOS.map((preset) => {
+            const active = scenario === preset.id;
+            const toneClass =
+              preset.tone === 'error'
+                ? 'bg-error-bg text-on-error-bg border-transparent'
+                : preset.tone === 'warning'
+                  ? 'bg-warning-bg text-on-warning-bg border-transparent'
+                  : 'bg-primary-tint text-on-primary-tint border-transparent';
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                title={preset.hint}
+                onClick={() => {
+                  setScenario(preset.id);
+                  if (preset.id !== 'live') setSimTick(0);
+                }}
+                className={`rounded-full border px-2.5 py-1 text-xs font-medium transition ${
+                  active
+                    ? `${toneClass} shadow-xs font-semibold`
+                    : 'border-border bg-surface text-muted hover:text-on-surface hover:bg-surface-subtle'
+                }`}
+              >
+                {preset.label}
+              </button>
+            );
+          })}
+          {faultCount > 0 && (
+            <StatusPill tone="error" dot={false}>
+              {faultCount} Parity ERR
             </StatusPill>
           )}
-          <Button
-            variant="subtle"
-            size="sm"
-            onClick={() => runCmd({ action: flight.paused ? 'resume' : 'pause' })}
-          >
-            {flight.paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-            {flight.paused ? 'Resume' : 'Pause'}
-          </Button>
-          <Button variant="subtle" size="sm" onClick={() => runCmd({ action: 'reset' })}>
-            <RotateCcw className="h-3.5 w-3.5" />
-            Reset
-          </Button>
         </div>
       </Card>
 
