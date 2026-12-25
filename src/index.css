@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =====================================================================
+ * Aircraft OS — Google Home (Material 3) Design System Tokens
+ * Exact palette & radii derived from Stitch specification, with offline
+ * system-font fallbacks for macOS Tauri desktop builds.
+ * ===================================================================== */
+:root {
+  color-scheme: light;
+
+  /* Brand & System Status */
+  --ds-blue: #1a73e8;
+  --ds-green: #1e8e3e;
+  --ds-amber: #f9ab00;
+  --ds-red: #d93025;
+
+  /* Light Surfaces (Google Home Tonal Hierarchy) */
+  --ds-primary: #0b57d0;
+  --ds-on-primary: #ffffff;
+  --ds-primary-tint: #d3e3fd;
+  --ds-on-primary-tint: #041e49;
+
+  --ds-canvas: #f0f4f9;
+  --ds-on-canvas: #1f1f1f;
+  --ds-sidebar: #e9eef6;
+  --ds-on-sidebar: #1f1f1f;
+  --ds-surface: #ffffff;
+  --ds-on-surface: #1f1f1f;
+  --ds-surface-subtle: #eef3fa;
+  --ds-on-surface-subtle: #444746;
+  --ds-border: #dde3ea;
+  --ds-muted: #444746;
+
+  /* Semantic Status Containers */
+  --ds-success-bg: #e6f4ea;
+  --ds-on-success-bg: #137333;
+  --ds-warning-bg: #fef7e0;
+  --ds-on-warning-bg: #ab5e00;
+  --ds-error-bg: #fce8e6;
+  --ds-on-error-bg: #c5221f;
+
+  /* Unified PFD Instrument Tokens */
+  --ds-pfd-sky-top: #2563a6;
+  --ds-pfd-sky-bottom: #5b9bd5;
+  --ds-pfd-ground-top: #8a6440;
+  --ds-pfd-ground-bottom: #614328;
+  --ds-pfd-surface: #eef3fa;
+  --ds-pfd-tape: #ffffff;
+  --ds-pfd-border: #d1d5db;
+  --ds-pfd-reticle: #ffd60a;
+
+  /* Shadows & Motion */
+  --ds-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.03);
+  --ds-shadow-elevated: 0 8px 28px rgba(15, 23, 42, 0.08);
+  --ds-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --ds-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ds-dur-state: 140ms;
+  --ds-dur-enter: 260ms;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --ds-blue: #a8c7fa;
+  --ds-green: #6dd58c;
+  --ds-amber: #fde293;
+  --ds-red: #f2b8b5;
+
+  --ds-primary: #a8c7fa;
+  --ds-on-primary: #062e6f;
+  --ds-primary-tint: #004a77;
+  --ds-on-primary-tint: #c2e7ff;
+
+  --ds-canvas: #131314;
+  --ds-on-canvas: #e3e3e3;
+  --ds-sidebar: #1b1c1d;
+  --ds-on-sidebar: #e3e3e3;
+  --ds-surface: #1e1f20;
+  --ds-on-surface: #e3e3e3;
+  --ds-surface-subtle: #282a2c;
+  --ds-on-surface-subtle: #c4c7c5;
+  --ds-border: #333537;
+  --ds-muted: #c4c7c5;
+
+  --ds-success-bg: #143622;
+  --ds-on-success-bg: #6dd58c;
+  --ds-warning-bg: #3f2f10;
+  --ds-on-warning-bg: #fde293;
+  --ds-error-bg: #4c1d1a;
+  --ds-on-error-bg: #f2b8b5;
+
+  --ds-pfd-sky-top: #184273;
+  --ds-pfd-sky-bottom: #336699;
+  --ds-pfd-ground-top: #684b30;
+  --ds-pfd-ground-bottom: #422e1b;
+  --ds-pfd-surface: #232527;
+  --ds-pfd-tape: #1a1c1e;
+  --ds-pfd-border: #3c4043;
+  --ds-pfd-reticle: #ffd60a;
+
+  --ds-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.2);
+  --ds-shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+@theme inline {
+  --color-system-blue: var(--ds-blue);
+  --color-system-green: var(--ds-green);
+  --color-system-amber: var(--ds-amber);
+  --color-system-red: var(--ds-red);
+
+  --color-primary: var(--ds-primary);
+  --color-on-primary: var(--ds-on-primary);
+  --color-primary-tint: var(--ds-primary-tint);
+  --color-on-primary-tint: var(--ds-on-primary-tint);
+
+  --color-canvas: var(--ds-canvas);
+  --color-on-canvas: var(--ds-on-canvas);
+  --color-sidebar: var(--ds-sidebar);
+  --color-on-sidebar: var(--ds-on-sidebar);
+  --color-surface: var(--ds-surface);
+  --color-on-surface: var(--ds-on-surface);
+  --color-surface-subtle: var(--ds-surface-subtle);
+  --color-on-surface-subtle: var(--ds-on-surface-subtle);
+  --color-border: var(--ds-border);
+  --color-muted: var(--ds-muted);
+
+  --color-success-bg: var(--ds-success-bg);
+  --color-on-success-bg: var(--ds-on-success-bg);
+  --color-warning-bg: var(--ds-warning-bg);
+  --color-on-warning-bg: var(--ds-on-warning-bg);
+  --color-error-bg: var(--ds-error-bg);
+  --color-on-error-bg: var(--ds-on-error-bg);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "DM Sans", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Spline Sans Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--ds-canvas);
+  color: var(--ds-on-canvas);
+  transition: background-color 240ms var(--ds-ease-emphasized), color 240ms var(--ds-ease-emphasized);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =====================================================================
+ * Motion System (Material 3 Emphasized + Spring Feel)
+ * ===================================================================== */
+@keyframes ds-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ds-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ds-num-pop {
+  0% {
+    opacity: 0.4;
+    transform: translateY(4px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ds-pulse-dot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.6;
+  }
+}
+
+@keyframes ds-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-page-enter {
+  animation: ds-page-enter var(--ds-dur-enter) var(--ds-ease-emphasized) both;
+}
+
+.animate-card-enter {
+  animation: ds-card-enter 320ms var(--ds-ease-emphasized) both;
+}
+
+.animate-num-pop {
+  animation: ds-num-pop 180ms var(--ds-ease-spring) both;
+}
+
+.animate-pulse-dot {
+  animation: ds-pulse-dot 2s ease-in-out infinite;
+}
+
+.animate-modal-in {
+  animation: ds-modal-in 220ms var(--ds-ease-spring) both;
+}
+
+/* Smooth Material 3 range slider */
+input[type="range"].ds-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--ds-border);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].ds-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--ds-surface);
+  border: 2px solid var(--slider-accent, var(--ds-primary));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+  transition: transform 140ms var(--ds-ease-spring), box-shadow 140ms ease;
+}
+
+input[type="range"].ds-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+input[type="range"].ds-slider:active::-webkit-slider-thumb {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--slider-accent, var(--ds-primary)) 18%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter,
+  .animate-card-enter,
+  .animate-num-pop,
+  .animate-pulse-dot,
+  .animate-modal-in {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
