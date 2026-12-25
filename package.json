@@ -15,7 +15,10 @@
     "tauri:dev": "node scripts/run-dev.mjs tauri",
     "tauri:local": "node scripts/run-dev.mjs tauri --local",
     "tauri:pi": "node scripts/run-dev.mjs tauri",
-    "tauri:sim": "node scripts/run-dev.mjs tauri --sim"
+    "tauri:sim": "node scripts/run-dev.mjs tauri --sim",
+    "verify:doctor": "node scripts/verify.mjs --doctor",
+    "guardrails:lint": "vp lint",
+    "guardrails:check": "pnpm guardrails:lint && pnpm verify:doctor"
   },
   "dependencies": {
     "@tauri-apps/api": "~2.11.0",

@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "stack": "tauri",
+  "strictReact": false,
+  "tools": [
+    "cursor",
+    "claude",
+    "copilot"
+  ],
+  "files": {
+    "AGENTS.md": {
+      "hash": "517b80fc87ca088c41d576cc9f45c58786b6953445e7fff206f17e4a23b42973",
+      "kind": "block"
+    },
+    ".guardrails/BACKGROUND.md": {
+      "hash": "826a87b48417176b5312b50152ccad0213e1edb1ea3f1e87ad52eab8ca70115e",
+      "kind": "managed"
+    },
+    ".cursor/rules/ui-guardrails.mdc": {
+      "hash": "5cb4de169f8290ec563095037404f151b90f7ecc5e453d00fcf8f1a8bf2f84d3",
+      "kind": "managed"
+    },
+    ".cursor/skills/no-prose/SKILL.md": {
+      "hash": "208ee29daddf8fe899bb17f094e13725c64e1302478854b5b0ac1bbe70d152e4",
+      "kind": "managed"
+    },
+    ".cursor/skills/no-comments/SKILL.md": {
+      "hash": "d7dce1261393d336c295d57d0e162d07126a1841cb67fb7e4cd0f9d761333b70",
+      "kind": "managed"
+    },
+    ".cursor/skills/create-verification-skill/SKILL.md": {
+      "hash": "f992824061cfe6db2d910e5841050c605b024020b9c0c02ce90101f1a2c0b5e9",
+      "kind": "managed"
+    },
+    ".cursor/skills/shift-left/SKILL.md": {
+      "hash": "3fffb21ccd89125cfab4e594906a324156799f5259649ce76eab99dabaf42a12",
+      "kind": "managed"
+    },
+    ".cursor/skills/intent-compete/SKILL.md": {
+      "hash": "db5c7fe016c66c29b09b3bd80cf732f7e76fa3f8f7f1a6b82c50a2ed2a870f38",
+      "kind": "managed"
+    },
+    ".cursor/skills/statechart/SKILL.md": {
+      "hash": "fd42896a2170203ca31b32e29f58053e4ed84cece1e40e31a6ace5a81b069b6f",
+      "kind": "managed"
+    },
+    "CLAUDE.md": {
+      "hash": "bd7877799da584776d36cea7bedf2e264ffff0f692bd52ed55a14c38046635c1",
+      "kind": "block"
+    },
+    ".claude/commands/no-prose.md": {
+      "hash": "208ee29daddf8fe899bb17f094e13725c64e1302478854b5b0ac1bbe70d152e4",
+      "kind": "managed"
+    },
+    ".claude/commands/no-comments.md": {
+      "hash": "d7dce1261393d336c295d57d0e162d07126a1841cb67fb7e4cd0f9d761333b70",
+      "kind": "managed"
+    },
+    ".claude/commands/create-verification-skill.md": {
+      "hash": "f992824061cfe6db2d910e5841050c605b024020b9c0c02ce90101f1a2c0b5e9",
+      "kind": "managed"
+    },
+    ".claude/commands/shift-left.md": {
+      "hash": "3fffb21ccd89125cfab4e594906a324156799f5259649ce76eab99dabaf42a12",
+      "kind": "managed"
+    },
+    ".claude/commands/intent-compete.md": {
+      "hash": "db5c7fe016c66c29b09b3bd80cf732f7e76fa3f8f7f1a6b82c50a2ed2a870f38",
+      "kind": "managed"
+    },
+    ".claude/commands/statechart.md": {
+      "hash": "fd42896a2170203ca31b32e29f58053e4ed84cece1e40e31a6ace5a81b069b6f",
+      "kind": "managed"
+    },
+    ".github/copilot-instructions.md": {
+      "hash": "366228ca0533e525f6e5499c0f11a21a7c2b8248ecf68c672a0732150b456c17",
+      "kind": "block"
+    },
+    ".github/prompts/no-prose.prompt.md": {
+      "hash": "208ee29daddf8fe899bb17f094e13725c64e1302478854b5b0ac1bbe70d152e4",
+      "kind": "managed"
+    },
+    ".github/prompts/no-comments.prompt.md": {
+      "hash": "d7dce1261393d336c295d57d0e162d07126a1841cb67fb7e4cd0f9d761333b70",
+      "kind": "managed"
+    },
+    ".github/prompts/create-verification-skill.prompt.md": {
+      "hash": "f992824061cfe6db2d910e5841050c605b024020b9c0c02ce90101f1a2c0b5e9",
+      "kind": "managed"
+    },
+    ".github/prompts/shift-left.prompt.md": {
+      "hash": "3fffb21ccd89125cfab4e594906a324156799f5259649ce76eab99dabaf42a12",
+      "kind": "managed"
+    },
+    ".github/prompts/intent-compete.prompt.md": {
+      "hash": "db5c7fe016c66c29b09b3bd80cf732f7e76fa3f8f7f1a6b82c50a2ed2a870f38",
+      "kind": "managed"
+    },
+    ".github/prompts/statechart.prompt.md": {
+      "hash": "fd42896a2170203ca31b32e29f58053e4ed84cece1e40e31a6ace5a81b069b6f",
+      "kind": "managed"
+    },
+    ".guardrails/eslint-plugin-ui-guardrails.mjs": {
+      "hash": "d4bd2b9b9d49fc7164ee0058563347b6900fdaa589b7a5541f80e62bb75b59a0",
+      "kind": "managed"
+    },
+    "eslint.config.guardrails.mjs": {
+      "hash": "0e2b43b18b064d4129f8fb7a8d2624bd7b059364b4b0b52e3675748052ef6eff",
+      "kind": "managed"
+    },
+    "scripts/verify.mjs": {
+      "hash": "4d583709c4b4e52895043733a91018991344b7955f84a8658f3c425b810790fe",
+      "kind": "managed"
+    },
+    "docs/feature-map.md": {
+      "hash": "038742bce1b51a9c2d7f5a1c815e2a3c3f717c928fe1d9588e143fafeaa66e61",
+      "kind": "managed"
+    },
+    ".github/workflows/ui-guardrails.yml": {
+      "hash": "dbdbb03b04a2389c161758214944cad1be352149b9103657c9fe266e1196eb0e",
+      "kind": "managed"
+    }
+  }
+}

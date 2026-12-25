@@ -17,3 +17,6 @@ src-tauri/gen/
 .DS_Store
 .idea/
 .vscode/
+.guardrails/evidence/
+.guardrails/verify-state.json
+.guardrails/verify-launch.log

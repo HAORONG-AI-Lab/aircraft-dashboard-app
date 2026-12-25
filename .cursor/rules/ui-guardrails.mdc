@@ -1,0 +1,10 @@
+---
+description: UI engineering guardrails. Follow AGENTS.md; read .guardrails/BACKGROUND.md on demand.
+alwaysApply: true
+---
+
+Follow the hard rules in the repository root `AGENTS.md`.
+For background rationale, inverse-pyramid trust model, and case studies, read `.guardrails/BACKGROUND.md`.
+
+Workflows in `.cursor/skills/`: no-prose, no-comments, create-verification-skill, shift-left, intent-compete, statechart.
+Checks: `pnpm guardrails:lint`, `pnpm verify:doctor`, `pnpm guardrails:check`.
