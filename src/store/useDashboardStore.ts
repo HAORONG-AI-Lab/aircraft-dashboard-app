@@ -22,6 +22,7 @@ import { useTelemetryStore } from './useTelemetryStore';
 export type NavTab =
   | 'landing'
   | 'a429'
+  | 'passenger'
   | 'cabin'
   | 'music'
   | 'bluetooth'
@@ -40,6 +41,7 @@ export interface ToastMessage {
 const VALID_TABS = new Set<NavTab>([
   'landing',
   'a429',
+  'passenger',
   'cabin',
   'music',
   'bluetooth',

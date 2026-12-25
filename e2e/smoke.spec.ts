@@ -45,4 +45,10 @@ test('overview -> A429 PFD -> sign in -> cabin toggle', async ({ page }) => {
   await expect(page.getByText('System Identity & Time (uci/system)')).toBeVisible();
   await expect(page.getByText('Firewall Traffic Rules (uci/firewall)')).toBeVisible();
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '04-network.png') });
+
+  await page.getByRole('button', { name: 'Passenger' }).click();
+  await expect(page.getByText('Private Cabin')).toBeVisible();
+  await expect(page.getByText('Cabin Mood Scenes')).toBeVisible();
+  await expect(page.getByText('Electronic Window Shades')).toBeVisible();
+  await page.screenshot({ path: path.join(EVIDENCE_DIR, '05-passenger.png') });
 });

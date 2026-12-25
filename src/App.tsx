@@ -23,6 +23,7 @@ import { A429Page } from './pages/A429Page';
 import { BluetoothPage, CabinPage, LandingPage, MusicPage } from './pages/CockpitPages';
 import { DesignSystemPage } from './pages/DesignSystemPage';
 import { NetworkPage } from './pages/NetworkPage';
+import { PassengerPage } from './pages/PassengerPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { NavTab, tabFromHash, useDashboardStore } from './store/useDashboardStore';
 
@@ -55,11 +56,12 @@ const NAV_GROUPS: {
   },
 ];
 
-const PUBLIC_TABS = new Set<NavTab>(['landing', 'a429', 'design-system']);
+const PUBLIC_TABS = new Set<NavTab>(['landing', 'a429', 'passenger', 'design-system']);
 
 const PAGE_TITLES: Record<NavTab, string> = {
   landing: 'Overview Dashboard',
   a429: 'A429 PFD',
+  passenger: 'Private Cabin',
   cabin: 'Cabin Lights & Climate',
   music: 'Cabin Audio',
   bluetooth: 'Bluetooth Devices',
@@ -179,6 +181,79 @@ export function App() {
     : demoMode
       ? `DEMO · ${refreshHz}Hz SIM`
       : 'OFFLINE';
+
+  if (currentTab === 'passenger') {
+    return (
+      <>
+        <ErrorBoundary>
+          <PassengerPage
+            onExitPassenger={() => setActiveTab('landing')}
+            onRequireLogin={() => openLoginModal('Sign in to adjust cabin lights and climate.')}
+          />
+        </ErrorBoundary>
+
+        <Modal
+          open={showLogin}
+          onClose={() => setShowLogin(false)}
+          title="Crew Sign In"
+        >
+          <form
+            className="space-y-4"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              setSubmitting(true);
+              setErr('');
+              try {
+                await login(username, password);
+                setShowLogin(false);
+              } catch (ex) {
+                setErr(ex instanceof Error ? ex.message : 'Login failed');
+              } finally {
+                setSubmitting(false);
+              }
+            }}
+          >
+            {loginHint && <p className="text-xs text-muted">{loginHint}</p>}
+            <TextField
+              placeholder="Username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              autoFocus
+            />
+            <TextField
+              type="password"
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            {err && <p className="text-xs font-medium text-error">{err}</p>}
+            <div className="flex justify-end gap-2 pt-2">
+              <Button variant="subtle" type="button" onClick={() => setShowLogin(false)}>
+                Cancel
+              </Button>
+              <Button variant="primary" type="submit" disabled={submitting}>
+                {submitting ? 'Signing in…' : 'Sign In'}
+              </Button>
+            </div>
+          </form>
+        </Modal>
+
+        {toast && (
+          <div
+            role="status"
+            onClick={clearToast}
+            className={`fixed bottom-5 right-5 z-50 cursor-pointer rounded-full px-4 py-2.5 text-sm font-medium shadow-[var(--ds-shadow-elevated)] ${
+              toast.tone === 'error'
+                ? 'bg-error-bg text-on-error-bg'
+                : 'bg-success-bg text-on-success-bg'
+            }`}
+          >
+            {toast.message}
+          </div>
+        )}
+      </>
+    );
+  }
 
   return (
     <div className="relative flex min-h-screen w-full bg-canvas text-on-canvas">
@@ -306,6 +381,10 @@ export function App() {
             <IconButton aria-label="Toggle Theme" onClick={toggleTheme} title="Toggle Light/Dark">
               {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
             </IconButton>
+            <Button variant="subtle" size="sm" onClick={() => setActiveTab('passenger')}>
+              <Plane className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Passenger</span>
+            </Button>
             {user ? (
               <Button variant="secondary" size="sm" onClick={handleLogout}>
                 <User className="h-3.5 w-3.5 text-muted" />
