@@ -16,6 +16,11 @@ test('overview -> A429 PFD -> sign in -> cabin toggle', async ({ page }) => {
   await page.waitForTimeout(400);
   await page.screenshot({ path: path.join(EVIDENCE_DIR, '02-a429-pfd.png') });
 
+  const flightMapHeading = page.getByText('Flight Tracking Map (ND Moving Map)');
+  await expect(flightMapHeading).toBeVisible();
+  await flightMapHeading.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: path.join(EVIDENCE_DIR, '02b-flight-map.png') });
+
   await page.getByRole('button', { name: 'Crew Sign In' }).click();
   await page.getByPlaceholder('Username').fill('engineer');
   await page.getByPlaceholder('Password').fill('demo');

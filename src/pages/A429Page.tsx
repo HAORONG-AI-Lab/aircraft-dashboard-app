@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Lock, Pause, Play, Radio, RotateCcw } from 'lucide-react';
 import { CanvasPFD } from '../components/CanvasPFD';
+import { FlightTrackingMap } from '../components/FlightTrackingMap';
 import { PackagePFD } from '../components/PackagePFD';
 import {
   A429_SCENARIOS,
@@ -136,8 +137,8 @@ export function A429Page({
   const [renderer, setRenderer] = useState<'package' | 'canvas'>('canvas');
   const [scenario, setScenario] = useState<A429ScenarioId>('live');
   const [simTick, setSimTick] = useState(0);
-  const { a429, track } = useTelemetryStore(
-    useShallow((s) => ({ a429: s.a429, track: s.track })),
+  const { a429, track, resetTrack } = useTelemetryStore(
+    useShallow((s) => ({ a429: s.a429, track: s.track, resetTrack: s.resetTrack })),
   );
   const sendA429Command = useDashboardStore((s) => s.sendA429Command);
 
@@ -338,6 +339,9 @@ export function A429Page({
           </div>
         </Card>
       </div>
+
+      {/* Flight Tracking Map (ND Moving Map) */}
+      <FlightTrackingMap flight={flight} track={track} onClearTrack={resetTrack} />
 
       {/* ARINC 429 32-bit Word Table */}
       <Card padding="none" delayIndex={3} className="overflow-hidden">
