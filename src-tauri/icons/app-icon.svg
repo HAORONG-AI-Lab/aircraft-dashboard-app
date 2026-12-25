@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a73e8"/>
+      <stop offset="55%" stop-color="#0b57d0"/>
+      <stop offset="100%" stop-color="#042b6b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="35%" cy="25%" r="70%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0b57d0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#021840" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- macOS squircle base -->
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#bg)"/>
+  <rect x="64" y="64" width="896" height="896" rx="200" fill="url(#glow)"/>
+
+  <!-- Subtle artificial horizon & radar rings -->
+  <circle cx="512" cy="512" r="320" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="6"/>
+  <circle cx="512" cy="512" r="215" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="4" stroke-dasharray="14 14"/>
+  <line x1="170" y1="512" x2="320" y2="512" stroke="#ffd60a" stroke-opacity="0.85" stroke-width="10" stroke-linecap="round"/>
+  <line x1="704" y1="512" x2="854" y2="512" stroke="#ffd60a" stroke-opacity="0.85" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Minimalist white aircraft silhouette (pointing NE / climbing) -->
+  <g transform="translate(512 512) rotate(42) translate(-512 -512)" filter="url(#shadow)">
+    <path
+      fill="#ffffff"
+      d="M512 212
+         C534 212 548 240 548 282
+         L548 430
+         L786 568
+         C800 576 804 590 798 604
+         L790 618
+         C784 628 770 631 758 625
+         L548 532
+         L548 696
+         L626 752
+         C634 758 637 768 632 778
+         L626 790
+         C621 798 611 800 602 796
+         L512 758
+         L422 796
+         C413 800 403 798 398 790
+         L392 778
+         C387 768 390 758 398 752
+         L476 696
+         L476 532
+         L266 625
+         C254 631 240 628 234 618
+         L226 604
+         C220 590 224 576 238 568
+         L476 430
+         L476 282
+         C476 240 490 212 512 212 Z"
+    />
+  </g>
+</svg>
