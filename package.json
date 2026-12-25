@@ -11,6 +11,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "vp lint",
+    "test:e2e": "playwright test",
     "tauri": "tauri",
     "tauri:dev": "node scripts/run-dev.mjs tauri",
     "tauri:local": "node scripts/run-dev.mjs tauri --local",
@@ -29,6 +30,7 @@
     "zustand": "^5.1.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@tauri-apps/cli": "~2.11.0",
     "@types/react": "^19.2.0",
