@@ -2,14 +2,16 @@
   "version": 1,
   "stack": "tauri",
   "strictReact": false,
+  "burnIn": true,
   "tools": [
+    "antigravity",
     "cursor",
     "claude",
     "copilot"
   ],
   "files": {
     "AGENTS.md": {
-      "hash": "517b80fc87ca088c41d576cc9f45c58786b6953445e7fff206f17e4a23b42973",
+      "hash": "46e919c8f9c6d17be1568fecac4ecf61249fbf6a2bc51db3577806a4eb3f1c7a",
       "kind": "block"
     },
     ".guardrails/BACKGROUND.md": {
@@ -101,7 +103,7 @@
       "kind": "managed"
     },
     ".guardrails/eslint-plugin-ui-guardrails.mjs": {
-      "hash": "d4bd2b9b9d49fc7164ee0058563347b6900fdaa589b7a5541f80e62bb75b59a0",
+      "hash": "1bff56ef32cf05fea3fc81caf70f9636ac1dad5e6d33c4fae3f923e3edce9f4c",
       "kind": "managed"
     },
     "eslint.config.guardrails.mjs": {
@@ -118,6 +120,30 @@
     },
     ".github/workflows/ui-guardrails.yml": {
       "hash": "dbdbb03b04a2389c161758214944cad1be352149b9103657c9fe266e1196eb0e",
+      "kind": "managed"
+    },
+    ".agents/skills/no-prose/SKILL.md": {
+      "hash": "208ee29daddf8fe899bb17f094e13725c64e1302478854b5b0ac1bbe70d152e4",
+      "kind": "managed"
+    },
+    ".agents/skills/no-comments/SKILL.md": {
+      "hash": "d7dce1261393d336c295d57d0e162d07126a1841cb67fb7e4cd0f9d761333b70",
+      "kind": "managed"
+    },
+    ".agents/skills/create-verification-skill/SKILL.md": {
+      "hash": "f992824061cfe6db2d910e5841050c605b024020b9c0c02ce90101f1a2c0b5e9",
+      "kind": "managed"
+    },
+    ".agents/skills/shift-left/SKILL.md": {
+      "hash": "3fffb21ccd89125cfab4e594906a324156799f5259649ce76eab99dabaf42a12",
+      "kind": "managed"
+    },
+    ".agents/skills/intent-compete/SKILL.md": {
+      "hash": "db5c7fe016c66c29b09b3bd80cf732f7e76fa3f8f7f1a6b82c50a2ed2a870f38",
+      "kind": "managed"
+    },
+    ".agents/skills/statechart/SKILL.md": {
+      "hash": "fd42896a2170203ca31b32e29f58053e4ed84cece1e40e31a6ace5a81b069b6f",
       "kind": "managed"
     }
   }
