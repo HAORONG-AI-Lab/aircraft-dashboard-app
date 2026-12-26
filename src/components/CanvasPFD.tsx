@@ -6,12 +6,6 @@ interface Props {
   flight: FlightParameters;
 }
 
-/**
- * Unified Google Home / Material 3 Primary Flight Display (PFD)
- * - Adapts seamlessly to Light & Dark Cockpit themes via CSS tokens
- * - 60fps requestAnimationFrame exponential damping interpolates 10Hz telemetry
- *   so horizon, speed tape, altitude tape, V/S bar & heading strip glide smoothly
- */
 export function CanvasPFD({ flight }: Props) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const targetRef = useRef<FlightParameters>(flight);
@@ -57,7 +51,7 @@ export function CanvasPFD({ flight }: Props) {
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
 
       const target = targetRef.current;
-      const alpha = 0.14; // silky 60fps damping over 10Hz updates
+      const alpha = 0.14;
 
       smooth.pitch += (target.pitch_angle - smooth.pitch) * alpha;
       smooth.roll += (target.roll_angle - smooth.roll) * alpha;
@@ -65,7 +59,6 @@ export function CanvasPFD({ flight }: Props) {
       smooth.altitude += (target.altitude - smooth.altitude) * alpha;
       smooth.vs += (target.vertical_speed - smooth.vs) * alpha;
 
-      // Shortest-angle heading interpolation
       let hdgDiff = ((target.true_heading - smooth.heading + 540) % 360) - 180;
       smooth.heading = (smooth.heading + hdgDiff * alpha + 360) % 360;
 
@@ -95,13 +88,11 @@ export function CanvasPFD({ flight }: Props) {
 
       ctx.clearRect(0, 0, w, h);
 
-      // Soft tonal outer well (no jarring black slab!)
       ctx.fillStyle = bgSurface;
       ctx.beginPath();
       ctx.roundRect(0, 0, w, h, 18);
       ctx.fill();
 
-      // --- 1. Artificial Horizon (Center) ---
       const hx = 134;
       const hy = 20;
       const hw = 372;
@@ -119,21 +110,18 @@ export function CanvasPFD({ flight }: Props) {
       ctx.rotate((-smooth.roll * Math.PI) / 180);
       const pitchPx = smooth.pitch * 5.6;
 
-      // Sky gradient
       const skyGrad = ctx.createLinearGradient(0, -260 + pitchPx, 0, pitchPx);
       skyGrad.addColorStop(0, skyTop);
       skyGrad.addColorStop(1, skyBot);
       ctx.fillStyle = skyGrad;
       ctx.fillRect(-320, -320 + pitchPx, 640, 320);
 
-      // Ground gradient
       const gndGrad = ctx.createLinearGradient(0, pitchPx, 0, 260 + pitchPx);
       gndGrad.addColorStop(0, gndTop);
       gndGrad.addColorStop(1, gndBot);
       ctx.fillStyle = gndGrad;
       ctx.fillRect(-320, pitchPx, 640, 320);
 
-      // Horizon line
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -141,7 +129,6 @@ export function CanvasPFD({ flight }: Props) {
       ctx.lineTo(320, pitchPx);
       ctx.stroke();
 
-      // Pitch ladder
       ctx.font = monoSm;
       ctx.fillStyle = 'rgba(255,255,255,0.92)';
       ctx.textAlign = 'center';
@@ -162,7 +149,6 @@ export function CanvasPFD({ flight }: Props) {
       }
       ctx.restore();
 
-      // FMA top mode strip
       ctx.fillStyle = 'rgba(0,0,0,0.28)';
       ctx.fillRect(hx, hy, hw, 22);
       ctx.font = '700 10px ui-monospace, "SF Mono", monospace';
@@ -180,7 +166,6 @@ export function CanvasPFD({ flight }: Props) {
       ctx.lineTo(hx + hw * 0.65, hy + 19);
       ctx.stroke();
 
-      // Bank arc + tick marks (±10, ±20, ±30, ±45, ±60)
       const bankR = 92;
       ctx.strokeStyle = 'rgba(255,255,255,0.72)';
       ctx.lineWidth = 1.25;
@@ -197,7 +182,7 @@ export function CanvasPFD({ flight }: Props) {
         ctx.lineTo(hcx + Math.cos(ang) * (bankR + len), hcy + Math.sin(ang) * (bankR + len));
         ctx.stroke();
       }
-      // Fixed top triangle
+
       ctx.fillStyle = reticleCol;
       ctx.beginPath();
       ctx.moveTo(hcx, hcy - bankR + 1);
@@ -206,7 +191,6 @@ export function CanvasPFD({ flight }: Props) {
       ctx.closePath();
       ctx.fill();
 
-      // Aircraft reticle
       ctx.strokeStyle = reticleCol;
       ctx.lineWidth = 3.5;
       ctx.lineCap = 'round';
@@ -229,14 +213,12 @@ export function CanvasPFD({ flight }: Props) {
 
       ctx.restore();
 
-      // Horizon clean border
       ctx.strokeStyle = borderCol;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.roundRect(hx, hy, hw, hh, 14);
       ctx.stroke();
 
-      // --- 2. Airspeed Tape (Left) ---
       const sx = 16;
       const sy = hy;
       const sw = 100;
@@ -253,7 +235,7 @@ export function CanvasPFD({ flight }: Props) {
       ctx.beginPath();
       ctx.roundRect(sx, sy, sw, sh, 12);
       ctx.clip();
-      // Color-coded airspeed operating envelope bar (green / amber / red)
+
       const bandX = sx + sw - 6;
       const spdBandGrad = ctx.createLinearGradient(0, sy + 8, 0, sy + sh - 8);
       spdBandGrad.addColorStop(0, '#d93025');
@@ -282,7 +264,6 @@ export function CanvasPFD({ flight }: Props) {
       }
       ctx.restore();
 
-      // Airspeed active capsule
       ctx.fillStyle = tapeBg;
       ctx.beginPath();
       ctx.roundRect(sx - 4, hcy - 18, sw + 8, 36, 10);
@@ -299,7 +280,6 @@ export function CanvasPFD({ flight }: Props) {
       ctx.textAlign = 'right';
       ctx.fillText('KT', sx + sw - 10, hcy + 5);
 
-      // --- 3. Altitude Tape (Right) ---
       const ax = 524;
       const ay = hy;
       const aw = 104;
@@ -334,7 +314,6 @@ export function CanvasPFD({ flight }: Props) {
       }
       ctx.restore();
 
-      // Altitude active capsule
       ctx.fillStyle = tapeBg;
       ctx.beginPath();
       ctx.roundRect(ax - 4, hcy - 18, aw + 8, 36, 10);
@@ -351,7 +330,6 @@ export function CanvasPFD({ flight }: Props) {
       ctx.textAlign = 'right';
       ctx.fillText('FT', ax + aw - 6, hcy + 4);
 
-      // --- 4. Vertical Speed Bar ---
       const vx = 642;
       ctx.fillStyle = tapeBg;
       ctx.beginPath();
@@ -378,7 +356,6 @@ export function CanvasPFD({ flight }: Props) {
       ctx.textAlign = 'center';
       ctx.fillText(`${vsClamped >= 0 ? '+' : ''}${Math.round(smooth.vs)}`, vx + 11, ay + ah + 14);
 
-      // --- 5. Bottom Heading Strip ---
       const hdx = hx;
       const hdy = hy + hh + 14;
       const hdw = hw;
@@ -408,7 +385,6 @@ export function CanvasPFD({ flight }: Props) {
       }
       ctx.restore();
 
-      // Current heading pill
       ctx.fillStyle = blueTint;
       ctx.beginPath();
       ctx.roundRect(hcx - 32, hdy + 4, 64, 28, 9);
@@ -421,7 +397,6 @@ export function CanvasPFD({ flight }: Props) {
       ctx.textAlign = 'center';
       ctx.fillText(`${String(Math.round(smooth.heading) % 360).padStart(3, '0')}°`, hcx, hdy + 23);
 
-      // --- 5. Bottom Avionics Data Bar (v2) ---
       const barY = hdy + 48;
       const pills: { label: string; value: string; color: string }[] = [
         { label: 'MACH', value: target.mach.toFixed(3), color: blue },

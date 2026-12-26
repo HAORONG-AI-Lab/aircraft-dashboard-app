@@ -122,7 +122,7 @@ export function SettingsPage() {
 
   return (
     <div className="space-y-5">
-      {/* Appearance & Display */}
+
       <Card delayIndex={0} className="space-y-4">
         <SectionHeader
           title="Appearance & Display"
@@ -179,7 +179,6 @@ export function SettingsPage() {
         </ListGroup>
       </Card>
 
-      {/* Backend Endpoint */}
       <Card delayIndex={1} className="space-y-4">
         <SectionHeader
           title="Raspberry Pi / OpenWrt Backend Endpoint"
@@ -211,7 +210,6 @@ export function SettingsPage() {
         </div>
       </Card>
 
-      {/* OpenWrt UCI Config Editor */}
       <Card delayIndex={2} className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -296,7 +294,6 @@ export function SettingsPage() {
         )}
       </Card>
 
-      {/* Live MQTT Monitor & Publisher */}
       <Card delayIndex={3} className="space-y-4">
         <SectionHeader
           title="Live MQTT Monitor & Publisher"

@@ -13,7 +13,9 @@ Priority: explicit user instructions in the current conversation override this f
 | No lint/type suppression without `https://` URL | `ui-guardrails/no-suppression-comments` (`pnpm guardrails:lint`) |
 | Pure `components/ui/` layer (no store/page imports) | `ui-guardrails/ui-layer-boundary` (`pnpm guardrails:lint`) |
 | No silent empty `catch {}` or `eval` | `no-empty`, `no-eval`, `no-implied-eval` (`pnpm guardrails:lint`) |
-
+| No test tampering (`.skip`/`.only`, lowered coverage, bare diff suppressions) | `gai integrity` (included in `gai check`) |
+| No hallucinated (404) or suspicious npm packages | `gai verify-deps` |
+| No `useEffect` in UI product code | `ui-guardrails/no-product-use-effect` (`pnpm guardrails:lint`) |
 | Verification environment & feature map | `pnpm verify:doctor` / `scripts/verify.mjs` |
 | Intent gate, bug/perf protocol, shift-left | Process rule (review against Evidence & `git diff`) |
 
@@ -68,7 +70,8 @@ No "faster"/"optimized" claims without numbers.
 - Drive real user flows via browser/Playwright or Tauri WebView during verification; never rely on internal setters.
 
 ## 5b. React Rules
-- `useEffect` ban is off by default. Enable `strictReact: true` in `guard.config.mjs` (or run `gai init --strict-react`) to enforce it in UI product code.
+- Forbidden: calling `useEffect` in UI product code. Derive values during render, run work in event handlers, or isolate external subscriptions in `hooks/use*.ts`.
+- Enforced by `ui-guardrails/no-product-use-effect` (`--strict-react`).
 
 ## 6. Shift-Left (after any user correction)
 Fix the defect, then output:
@@ -91,7 +94,7 @@ Wait for user approval before adding a new lint/test/script.
 
 ## 9. Burn-In Mode (Default Recommended)
 While calibrating guardrails on a repo, log real outcomes to `.guardrails/log.jsonl` (gitignored):
-- `npx guard-ai log . --event catch|false-positive|override|skill --target <name> --msg "<summary>"` (or `gai log ...` when installed)
+- `./node_modules/.bin/gai log . --event catch|false-positive|override|skill --target <name> --msg "<summary>"`
 - Review periodically with `gai report` to keep high-signal checks and prune noisy ones.
 - Toggle anytime with `gai burn-in on|off|status` (updates `guard.config.mjs`).
 
@@ -102,7 +105,7 @@ Before telling the user a task is done, verify every applicable item:
 - [ ] **Lint**: Repo linter (`vp lint`, `eslint`, `clippy`, `-Werror`) passes with zero new warnings.
 - [ ] **Tests**: Relevant unit/integration tests pass (prefer targeted runs like `vp test related` or `--changed`); bug fixes include a failing→passing test.
 - [ ] **Runtime Evidence**: Ran the real CLI / API / UI path (no internal setters) and pasted verbatim output (plus screenshot/trace for UI).
-- [ ] **Docs & Paths**: No dead file references in `AGENTS.md` / `docs/feature-map.md` (`gai doctor` or `npx guard-ai doctor .`).
+- [ ] **Docs & Paths**: No dead file references in `AGENTS.md` / `docs/feature-map.md` (`./node_modules/.bin/gai doctor`).
 - [ ] **Diff Hygiene**: No unrequested markdown docs, no stray secrets/keys, no workaround comments or bare suppressions (`git diff`).
 - [ ] **Shift-Left**: If corrected by the user, proposed a higher-level check (types/lint/test/script) and logged the outcome in `.guardrails/log.jsonl`.
 <!-- ui-guardrails:end -->

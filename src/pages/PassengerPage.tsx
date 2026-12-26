@@ -228,7 +228,7 @@ export function PassengerPage({
         ipadFrame ? 'flex h-full flex-col overflow-hidden' : 'min-h-screen'
       }`}
     >
-      {/* iPadOS Status Bar (shown only inside iPad Frame preview) */}
+
       {ipadFrame && (
         <div className="hidden lg:flex h-7 shrink-0 items-center justify-between bg-surface/90 px-6 text-[11px] font-semibold text-on-surface border-b border-border/50">
           <div className="flex items-center gap-2">
@@ -245,7 +245,6 @@ export function PassengerPage({
         </div>
       )}
 
-      {/* Minimal Cabin CMS Header */}
       <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-border bg-surface/90 px-4 backdrop-blur-md sm:px-6">
         <div className="flex items-center gap-3 min-w-0">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-tint text-on-primary-tint">
@@ -301,7 +300,7 @@ export function PassengerPage({
           ipadFrame ? 'flex-1 overflow-y-auto' : ''
         }`}
       >
-        {/* Live Flight Summary Banner */}
+
         <Card className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-5 items-center">
           <div className="col-span-2 sm:col-span-4 lg:col-span-1 flex flex-col gap-1">
             <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">
@@ -339,7 +338,6 @@ export function PassengerPage({
           </div>
         </Card>
 
-        {/* Mobile Section Switcher */}
         <div className="md:hidden">
           <SegmentedControl
             value={section}
@@ -352,7 +350,6 @@ export function PassengerPage({
           />
         </div>
 
-        {/* Service Action Bar: Crew Call & DND */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <button
             type="button"
@@ -427,10 +424,9 @@ export function PassengerPage({
           </button>
         </div>
 
-        {/* Section: CABIN (Moods, Lighting, Climate, Window Shades) */}
         {section === 'cabin' && (
           <div className="space-y-6">
-            {/* Cabin Mood Scenes */}
+
             <Card className="space-y-4">
               <SectionHeader
                 size="sm"
@@ -469,9 +465,8 @@ export function PassengerPage({
               </div>
             </Card>
 
-            {/* Lighting & Climate Side by Side */}
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-              {/* Cabin Lighting */}
+
               <Card className="space-y-4">
                 <SectionHeader
                   size="sm"
@@ -534,7 +529,6 @@ export function PassengerPage({
                 )}
               </Card>
 
-              {/* Climate Zones */}
               <Card className="space-y-4">
                 <SectionHeader
                   size="sm"
@@ -626,7 +620,6 @@ export function PassengerPage({
               </Card>
             </div>
 
-            {/* Window Shades (UI Preview) */}
             <Card className="space-y-4">
               <SectionHeader
                 size="sm"
@@ -671,7 +664,6 @@ export function PassengerPage({
           </div>
         )}
 
-        {/* Section: FLIGHT MAP */}
         {section === 'map' && (
           <div className="space-y-5">
             {flight ? (
@@ -684,7 +676,6 @@ export function PassengerPage({
           </div>
         )}
 
-        {/* Section: MEDIA & AUDIO */}
         {section === 'media' && (
           <Card className="space-y-5">
             <SectionHeader
@@ -747,7 +738,6 @@ export function PassengerPage({
         )}
       </main>
 
-      {/* iPadOS Home Indicator */}
       {ipadFrame && (
         <div className="hidden lg:flex h-5 shrink-0 items-center justify-center bg-canvas">
           <div className="h-1 w-36 rounded-full bg-on-surface/25" />
@@ -762,9 +752,9 @@ export function PassengerPage({
 
   return (
     <div className="flex min-h-screen w-full items-center justify-center bg-canvas lg:bg-[#e5e9f0] lg:dark:bg-[#0f1115] lg:p-6">
-      {/* Authentic iPad Landscape Bezel (only visible on lg+ screens) */}
+
       <div className="relative w-full lg:max-w-[1120px] lg:h-[min(86vh,760px)] lg:rounded-[40px] lg:bg-[#1a1c20] lg:p-4 lg:shadow-[0_28px_70px_-15px_rgba(0,0,0,0.45)] lg:ring-1 lg:ring-white/15">
-        {/* Landscape Front Camera dot */}
+
         <span
           aria-hidden="true"
           className="hidden lg:block absolute left-1.5 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-[#2c3038] ring-1 ring-white/10"

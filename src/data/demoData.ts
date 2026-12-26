@@ -34,7 +34,7 @@ function makeWord(
 ) {
   const scaled = Math.max(-262143, Math.min(262143, Math.round(value / scale)));
   const bnr = (scaled & 0x7ffff) >>> 0;
-  const ssm = 0b11; // Normal Operation
+  const ssm = 0b11;
   const body = (label & 0xff) | (bnr << 10) | (ssm << 29);
   const raw = oddParity(body);
   const hex = `0x${raw.toString(16).toUpperCase().padStart(8, '0')}`;

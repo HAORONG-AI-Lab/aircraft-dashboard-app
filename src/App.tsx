@@ -257,7 +257,7 @@ export function App() {
 
   return (
     <div className="relative flex min-h-screen w-full bg-canvas text-on-canvas">
-      {/* Mobile/narrow-viewport overlay backdrop */}
+
       {sidebarOpen && (
         <div
           aria-hidden="true"
@@ -266,7 +266,6 @@ export function App() {
         />
       )}
 
-      {/* Google Home Tonal Navigation Drawer (overlay on <lg, in-flow on >=lg) */}
       <aside
         className={`fixed inset-y-0 left-0 z-40 flex shrink-0 flex-col justify-between overflow-y-auto overflow-x-hidden bg-sidebar select-none transition-all duration-200 ease-[var(--ds-ease-emphasized)] lg:static lg:shadow-none ${
           sidebarOpen
@@ -275,7 +274,7 @@ export function App() {
         }`}
       >
         <div className="flex flex-col gap-5">
-          {/* App Brand */}
+
           <div className="flex items-center gap-2.5 px-2 pt-1">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-tint text-on-primary-tint">
               <Plane className="h-4 w-4" />
@@ -288,7 +287,6 @@ export function App() {
             </div>
           </div>
 
-          {/* Navigation Groups */}
           <nav aria-label="Primary Navigation" className="flex flex-col gap-5">
             {NAV_GROUPS.map((group) => (
               <div key={group.label} className="flex flex-col gap-1">
@@ -327,7 +325,6 @@ export function App() {
           </nav>
         </div>
 
-        {/* Sidebar Footer */}
         <div className="flex flex-col gap-2 pt-3">
           <div className="flex items-center gap-2 rounded-full bg-surface px-3.5 py-2 shadow-[var(--ds-shadow-card)]">
             <span
@@ -346,9 +343,8 @@ export function App() {
         </div>
       </aside>
 
-      {/* Main Workspace */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Top Toolbar */}
+
         <header className="flex h-16 shrink-0 items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <IconButton
@@ -400,7 +396,6 @@ export function App() {
           </div>
         </header>
 
-        {/* Active Page with ErrorBoundary & smooth enter transition */}
         <main key={currentTab} className="animate-page-enter flex-1 overflow-y-auto px-4 pb-8 pt-1 sm:px-6">
           <ErrorBoundary resetKey={currentTab}>
             {currentTab === 'landing' && (
@@ -425,7 +420,6 @@ export function App() {
         </main>
       </div>
 
-      {/* Login Modal */}
       <Modal
         open={showLogin}
         title="Crew Sign In"
@@ -492,7 +486,6 @@ export function App() {
         </form>
       </Modal>
 
-      {/* Global Toast Notification */}
       {toast && (
         <div
           key={toast.id}

@@ -263,7 +263,8 @@ export const useDashboardStore = create<DashboardState>((set, get) => {
         });
         wsReconnectHook?.();
       } catch {
-        // leave offline until server responds
+        localStorage.removeItem('aircraft_token');
+        set({ token: null, user: null });
       }
     },
 
@@ -319,7 +320,7 @@ export const useDashboardStore = create<DashboardState>((set, get) => {
         const data = z.record(z.string(), UciPackageSchema).parse(await res.json());
         set({ uci: data });
       } catch {
-        // keep current state
+        return;
       }
     },
 
@@ -329,7 +330,7 @@ export const useDashboardStore = create<DashboardState>((set, get) => {
         (sec) => sec.uuid === sectionId || sec.name === sectionId,
       );
       const wireSectionId = matched?.name || sectionId;
-      // Optimistic local update for snappy feedback
+
       set((s) => {
         const target = s.uci[pkg];
         if (!target) return s;
@@ -355,7 +356,7 @@ export const useDashboardStore = create<DashboardState>((set, get) => {
           },
         );
         if (!res.ok) {
-          // Roll back optimistic change
+
           if (prevPkg) {
             set((s) => ({ uci: { ...s.uci, [pkg]: prevPkg } }));
           }
@@ -370,7 +371,7 @@ export const useDashboardStore = create<DashboardState>((set, get) => {
           }
           return false;
         }
-        // 202 Accepted: wait for authoritative WS `uci_updated` + `uci_ack` (or rollback on failure/timeout)
+
         const body = await res.json().catch(() => null);
         if (res.status === 202 && body && typeof body.req_id === 'string') {
           const reqId = body.req_id;
@@ -388,7 +389,7 @@ export const useDashboardStore = create<DashboardState>((set, get) => {
           set({ pendingUciCount: pendingUciMutations.size });
           return true;
         }
-        // Fallback (200 OK local dev mode): merge authoritative updated section directly
+
         const parsedSec = UciSectionSchema.safeParse(body);
         if (parsedSec.success) {
           const updated = parsedSec.data;
@@ -503,7 +504,6 @@ export const useDashboardStore = create<DashboardState>((set, get) => {
         }
       };
 
-      // Demo telemetry ticker (10Hz physics, UI throttled by refreshHz)
       const demoTimer = setInterval(() => {
         if (closed) return;
         const state = get();
@@ -521,7 +521,6 @@ export const useDashboardStore = create<DashboardState>((set, get) => {
         };
       }
 
-      // Restore JWT session on startup
       get().restoreSession();
 
       const open = () => {
@@ -595,7 +594,7 @@ export const useDashboardStore = create<DashboardState>((set, get) => {
               set((s) => ({ mqttLogs: [evt.data, ...s.mqttLogs].slice(0, 80) }));
             }
           } catch {
-            // ignore malformed frame
+            return;
           }
         };
       };

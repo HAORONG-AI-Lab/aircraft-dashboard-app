@@ -32,7 +32,6 @@ const PHASE_OPTIONS: { value: FlightPhase; label: string }[] = [
   { value: 'approach', label: 'Approach' },
 ];
 
-/** Color-coded ARINC 429 32-bit word layout: [P:1][SSM:2][Data:19][SDI:2][Label:8] */
 function ArincBitfield({ word }: { word: Arinc429Word }) {
   const bits = (word.raw_word >>> 0).toString(2).padStart(32, '0');
   const parityBit = bits.slice(0, 1);
@@ -182,7 +181,7 @@ export function A429Page({
 
   return (
     <div className="space-y-5">
-      {/* a429-sim Control & Scenario Panel */}
+
       <Card padding="sm" delayIndex={0} className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2.5 overflow-x-auto">
@@ -262,7 +261,6 @@ export function A429Page({
         </div>
       </Card>
 
-      {/* PFD + Attitude & GPS Track */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
         <Card delayIndex={1} className="xl:col-span-2 flex flex-col gap-3">
           <SectionHeader
@@ -340,10 +338,8 @@ export function A429Page({
         </Card>
       </div>
 
-      {/* Flight Tracking Map (ND Moving Map) */}
       <FlightTrackingMap flight={flight} track={track} onClearTrack={resetTrack} />
 
-      {/* ARINC 429 32-bit Word Table */}
       <Card padding="none" delayIndex={3} className="overflow-hidden">
         <SectionHeader
           size="sm"
@@ -412,7 +408,7 @@ function RouteTrackSvg({
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="block h-28 w-full" role="img" aria-label="Live GPS flight track">
-      {/* Subtle Lat/Lon Grid */}
+
       {[24, 56, 88].map((y) => (
         <line key={y} x1="0" y1={y} x2={W} y2={y} stroke="var(--ds-border)" strokeWidth="1" />
       ))}
@@ -429,12 +425,10 @@ function RouteTrackSvg({
         />
       ))}
 
-      {/* Cardinal N label */}
       <text x={W - 14} y="16" fill="var(--ds-muted)" fontSize="9" fontFamily="monospace">
         N
       </text>
 
-      {/* Bound labels */}
       <text x="6" y="16" fill="var(--ds-muted)" fontSize="8.5" fontFamily="monospace">
         {(midLat + latSpan / 2).toFixed(3)}°
       </text>
@@ -442,7 +436,6 @@ function RouteTrackSvg({
         {(midLat - latSpan / 2).toFixed(3)}°
       </text>
 
-      {/* Real polyline trail */}
       {pts.length >= 2 && (
         <polyline
           points={polyPoints}
@@ -454,12 +447,10 @@ function RouteTrackSvg({
         />
       )}
 
-      {/* Origin dot */}
       {pts.length >= 2 && (
         <circle cx={fx} cy={fy} r="3.2" fill="var(--ds-green)" stroke="var(--ds-surface)" strokeWidth="1.4" />
       )}
 
-      {/* Current aircraft position + heading arrow */}
       <g transform={`translate(${ax.toFixed(1)}, ${ay.toFixed(1)})`}>
         <circle r="9" fill="var(--ds-blue)" opacity="0.2" className="animate-pulse-dot" />
         <g transform={`rotate(${heading.toFixed(1)})`}>

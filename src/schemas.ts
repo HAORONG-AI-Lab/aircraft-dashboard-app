@@ -13,7 +13,6 @@ import type { UserInfo as GenUserInfo } from './generated/UserInfo';
 import type { UserRole as GenUserRole } from './generated/UserRole';
 import type { WsEvent as GenWsEvent } from './generated/WsEvent';
 
-/** Maps ts-rs `bigint` (Rust u64/i64) to JSON wire `number` while checking every key/type. */
 type JsonWire<T> = T extends bigint
   ? number
   : T extends Array<infer U>

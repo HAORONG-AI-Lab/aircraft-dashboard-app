@@ -1,7 +1,7 @@
 {
   "version": 1,
   "stack": "tauri",
-  "strictReact": false,
+  "strictReact": true,
   "burnIn": true,
   "tools": [
     "antigravity",
@@ -11,7 +11,7 @@
   ],
   "files": {
     "AGENTS.md": {
-      "hash": "46e919c8f9c6d17be1568fecac4ecf61249fbf6a2bc51db3577806a4eb3f1c7a",
+      "hash": "4c246a031efb928b713f3e5ea789bb3589bb9d00a039bd4554f53c9e8ca9cfcf",
       "kind": "block"
     },
     ".guardrails/BACKGROUND.md": {
@@ -103,11 +103,11 @@
       "kind": "managed"
     },
     ".guardrails/eslint-plugin-ui-guardrails.mjs": {
-      "hash": "1bff56ef32cf05fea3fc81caf70f9636ac1dad5e6d33c4fae3f923e3edce9f4c",
+      "hash": "b92b4c9e6619a9411e46a604d0555e619a29dce2908038d12fdaae74f9658460",
       "kind": "managed"
     },
     "eslint.config.guardrails.mjs": {
-      "hash": "0e2b43b18b064d4129f8fb7a8d2624bd7b059364b4b0b52e3675748052ef6eff",
+      "hash": "462f414625e8bfb9fe69bf38c4f38f9ecc0f0c4822f1db4fc6476b0a68904305",
       "kind": "managed"
     },
     "scripts/verify.mjs": {
@@ -119,7 +119,7 @@
       "kind": "managed"
     },
     ".github/workflows/ui-guardrails.yml": {
-      "hash": "dbdbb03b04a2389c161758214944cad1be352149b9103657c9fe266e1196eb0e",
+      "hash": "bb6889a60423a420f6dd2fbb4aa8d373502b84fed7a97c78f83fa7f48fb234c6",
       "kind": "managed"
     },
     ".agents/skills/no-prose/SKILL.md": {

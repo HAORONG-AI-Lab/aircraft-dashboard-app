@@ -44,7 +44,6 @@ const ORIENTATION_OPTIONS: { value: MapOrientation; label: string }[] = [
   { value: 'track-up', label: 'Track-Up' },
 ];
 
-/** Haversine distance in nautical miles. */
 function distanceNm(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const toRad = (deg: number) => (deg * Math.PI) / 180;
   const dLat = toRad(lat2 - lat1);
@@ -76,7 +75,7 @@ export function FlightTrackingMap({
   const H = 340;
   const cx = W / 2;
   const cy = H / 2;
-  const mapRadius = Math.min(W, H) / 2 - 28; // pixels for rangeNm
+  const mapRadius = Math.min(W, H) / 2 - 28;
   const pxPerNm = mapRadius / rangeNm;
   const cosLat = Math.max(0.15, Math.cos((flight.latitude * Math.PI) / 180));
 
@@ -85,7 +84,7 @@ export function FlightTrackingMap({
     const cosR = Math.cos(rotRad);
     const sinR = Math.sin(rotRad);
     return (lat: number, lon: number) => {
-      // North is -Y, East is +X before rotation
+
       const eastNm = (lon - flight.longitude) * 60 * cosLat;
       const northNm = (lat - flight.latitude) * 60;
       const rx = eastNm * cosR - (-northNm) * sinR;
@@ -116,7 +115,6 @@ export function FlightTrackingMap({
     return total;
   }, [track]);
 
-  // 10-minute projected flight vector
   const tenMinNm = (Math.max(0, flight.ground_speed) / 60) * 10;
   const vectorAngleDeg = orientation === 'track-up' ? 0 : flight.true_heading;
   const vectorRad = ((vectorAngleDeg - 90) * Math.PI) / 180;
@@ -132,7 +130,6 @@ export function FlightTrackingMap({
     }).filter((wp) => wp.x >= 20 && wp.x <= W - 20 && wp.y >= 20 && wp.y <= H - 20);
   }, [project, flight.latitude, flight.longitude]);
 
-  // Graticule grid spacing adapts to range
   const gridStepDeg = rangeNm <= 25 ? 0.25 : rangeNm <= 80 ? 0.5 : rangeNm <= 200 ? 1 : 2;
   const latLines = useMemo(() => {
     const spanDeg = (rangeNm * 1.6) / 60;
@@ -204,10 +201,9 @@ export function FlightTrackingMap({
           </defs>
 
           <g clipPath="url(#nd-clip)">
-            {/* Ambient ND background glow */}
+
             <rect x="0" y="0" width={W} height={H} fill="url(#nd-glow)" />
 
-            {/* Lat / Lon Graticule */}
             {orientation === 'north-up' && (
               <g opacity="0.55">
                 {latLines.map((lat) => {
@@ -265,7 +261,6 @@ export function FlightTrackingMap({
               </g>
             )}
 
-            {/* Concentric Range Rings */}
             {[0.5, 1].map((frac) => {
               const r = mapRadius * frac;
               const nmLabel = Math.round(rangeNm * frac);
@@ -294,7 +289,6 @@ export function FlightTrackingMap({
               );
             })}
 
-            {/* Compass Rose Ticks & Cardinal Labels */}
             {compassTicks.map((deg) => {
               const displayDeg = orientation === 'track-up' ? deg - flight.true_heading : deg;
               const rad = ((displayDeg - 90) * Math.PI) / 180;
@@ -341,7 +335,6 @@ export function FlightTrackingMap({
               );
             })}
 
-            {/* Nearby Airports / Waypoints */}
             {visibleWaypoints.map((wp) => (
               <g key={wp.code} transform={`translate(${wp.x.toFixed(1)}, ${wp.y.toFixed(1)})`}>
                 <circle
@@ -368,7 +361,6 @@ export function FlightTrackingMap({
               </g>
             ))}
 
-            {/* 10-minute projected track vector */}
             <line
               x1={cx}
               y1={cy}
@@ -381,7 +373,6 @@ export function FlightTrackingMap({
             />
             <circle cx={vx} cy={vy} r="2.5" fill="var(--ds-green)" opacity="0.85" />
 
-            {/* Flown Track History Polyline */}
             {trailPoints.length >= 2 && (
               <polyline
                 points={polylineStr}
@@ -393,7 +384,6 @@ export function FlightTrackingMap({
               />
             )}
 
-            {/* Origin Marker */}
             {trailPoints.length >= 2 && (
               <g transform={`translate(${originPt.x.toFixed(1)}, ${originPt.y.toFixed(1)})`}>
                 <circle
@@ -405,7 +395,6 @@ export function FlightTrackingMap({
               </g>
             )}
 
-            {/* Current Aircraft Position Symbol */}
             <g transform={`translate(${cx}, ${cy})`}>
               <circle r="15" fill="var(--ds-blue)" opacity="0.14" className="animate-pulse-dot" />
               <g transform={`rotate(${aircraftRot.toFixed(1)})`}>
@@ -420,7 +409,6 @@ export function FlightTrackingMap({
             </g>
           </g>
 
-          {/* Top-left floating Legend */}
           <g transform="translate(14, 16)">
             <rect
               x="0"
@@ -452,7 +440,6 @@ export function FlightTrackingMap({
         </svg>
       </div>
 
-      {/* Bottom Telemetry Strip */}
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
         <div className="rounded-[12px] bg-surface-subtle px-3 py-2">
           <div className="text-[10px] font-semibold uppercase tracking-wide text-muted">Latitude</div>

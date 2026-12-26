@@ -101,7 +101,7 @@ function cleanup() {
       try {
         process.kill(state.pid, "SIGTERM");
       } catch {
-        // already exited
+        return;
       }
     }
     console.log(`Stopped managed verify process group pid=${state.pid}`);

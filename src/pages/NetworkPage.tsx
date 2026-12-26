@@ -397,7 +397,7 @@ export function NetworkPage() {
 
   return (
     <div className="space-y-5">
-      {/* Top 4 Summary StatTiles */}
+
       <div className="flex items-center justify-end">
         <Button size="sm" variant="subtle" onClick={() => setActiveTab('settings')}>
           Advanced UCI Editor
@@ -444,7 +444,6 @@ export function NetworkPage() {
         />
       </div>
 
-      {/* System (uci/system) Card */}
       <Card delayIndex={4} className="space-y-4">
         <SectionHeader
           size="sm"
@@ -515,9 +514,8 @@ export function NetworkPage() {
         </div>
       </Card>
 
-      {/* Wi-Fi & LAN Grid */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        {/* Wi-Fi Access Point Card */}
+
         <Card delayIndex={4} className="space-y-4">
           <SectionHeader
             size="sm"
@@ -723,7 +721,6 @@ export function NetworkPage() {
           </div>
         </Card>
 
-        {/* Network Interfaces Card */}
         <Card delayIndex={5} className="space-y-4">
           <SectionHeader
             size="sm"
@@ -857,7 +854,6 @@ export function NetworkPage() {
         </Card>
       </div>
 
-      {/* DHCP & Firewall Grid */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
         <Card delayIndex={6} className="space-y-4">
           <SectionHeader
@@ -968,7 +964,6 @@ export function NetworkPage() {
         </Card>
       </div>
 
-      {/* Static DHCP Leases & Firewall Traffic Rules */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card padding="none" delayIndex={8} className="overflow-hidden">
           <SectionHeader

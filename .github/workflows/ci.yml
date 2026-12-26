@@ -34,8 +34,8 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      - name: Verify harness doctor
-        run: pnpm verify:doctor
+      - name: Guardrails check (lint, integrity, doc refs, verify doctor)
+        run: pnpm exec gai check
 
   hygiene:
     name: Repo Hygiene

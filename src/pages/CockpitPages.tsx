@@ -56,9 +56,6 @@ function FlightSummaryTile() {
   );
 }
 
-/* =====================================================================
- * Overview Dashboard (Google Home style)
- * ===================================================================== */
 export function LandingPage({
   readOnly = false,
   onRequireLogin,
@@ -87,7 +84,7 @@ export function LandingPage({
 
   return (
     <div className="space-y-5">
-      {/* Top 4 StatTiles */}
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatTile
           delayIndex={0}
@@ -113,9 +110,8 @@ export function LandingPage({
         />
       </div>
 
-      {/* Bottom 2-Column Grid */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        {/* Service Mesh Health */}
+
         <Card delayIndex={4} className="flex flex-col gap-4">
           <SectionHeader
             title="Service Mesh Health"
@@ -157,7 +153,6 @@ export function LandingPage({
           </ListGroup>
         </Card>
 
-        {/* Quick Cabin Controls (Google Home interactive color tiles!) */}
         <Card delayIndex={5} className="flex flex-col gap-4">
           <SectionHeader
             title="Cabin Status"
@@ -275,9 +270,6 @@ export function LandingPage({
   );
 }
 
-/* =====================================================================
- * Unified Cabin Page (Lights + Climate with All / Lights / Climate filter)
- * ===================================================================== */
 export function CabinPage() {
   const { lightsPkg, acPkg, updateUciOption } = useDashboardStore(
     useShallow((s) => ({
@@ -373,9 +365,6 @@ export function CabinPage() {
   );
 }
 
-/* =====================================================================
- * Cabin Lights Page (Google Home Dimmer Tiles)
- * ===================================================================== */
 export function LightsPage() {
   const { lightsPkg, updateUciOption } = useDashboardStore(
     useShallow((s) => ({ lightsPkg: s.uci.lights, updateUciOption: s.updateUciOption })),
@@ -407,7 +396,7 @@ export function LightsPage() {
                 enabled ? 'ring-1 ring-system-amber/25' : ''
               }`}
             >
-              {/* Soft tonal brightness wash behind the card when ON */}
+
               <div
                 className="pointer-events-none absolute inset-y-0 left-0 bg-warning-bg/75 transition-all duration-200"
                 style={{ width: enabled ? `${brightness}%` : '0%' }}
@@ -468,9 +457,6 @@ export function LightsPage() {
   );
 }
 
-/* =====================================================================
- * Cabin Climate Page (Google Home Color-Coded HVAC)
- * ===================================================================== */
 export function AcPage() {
   const { acPkg, updateUciOption } = useDashboardStore(
     useShallow((s) => ({ acPkg: s.uci.ac, updateUciOption: s.updateUciOption })),
@@ -586,9 +572,6 @@ export function AcPage() {
   );
 }
 
-/* =====================================================================
- * Cabin Music Page
- * ===================================================================== */
 export function MusicPage() {
   const musicPkg = useDashboardStore((s) => s.uci.music);
   const songs = musicPkg?.sections ?? [];
@@ -675,9 +658,6 @@ export function MusicPage() {
   );
 }
 
-/* =====================================================================
- * Bluetooth Page
- * ===================================================================== */
 export function BluetoothPage() {
   const [enabled, setEnabled] = useState(true);
   const [devices, setDevices] = useState([

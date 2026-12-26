@@ -49,10 +49,10 @@ function encodeWord(
 ): Arinc429Word {
   const scaled = Math.max(-262143, Math.min(262143, Math.round(value / scale)));
   const bnr = (scaled & 0x7ffff) >>> 0;
-  const ssm = opts?.fault ? 0b00 : word.ssm; // 00 = Failure Warning
+  const ssm = opts?.fault ? 0b00 : word.ssm;
   const body = (word.label & 0xff) | (bnr << 10) | (ssm << 29);
   const validRaw = oddParityWord(body);
-  // Flip MSB parity bit on fault to simulate an odd-parity transmission error
+
   const raw = opts?.fault ? ((validRaw ^ 0x80000000) >>> 0) : validRaw;
   const hex = `0x${raw.toString(16).toUpperCase().padStart(8, '0')}`;
   const binary = raw
@@ -80,10 +80,6 @@ const SCALE_BY_OCTAL: Record<string, number> = {
   '325': 0.05,
 };
 
-/**
- * Applies a local UI simulation scenario on top of the latest ARINC 429 frame.
- * Does not mutate backend state — lets engineers verify PFD & bus error handling safely.
- */
 export function applyA429Scenario(
   base: A429Frame,
   scenario: A429ScenarioId,
