@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import { z } from 'zod';
 import {
   FlightPhase,
+  LogFileEntry,
+  LogFilesResponseSchema,
   LoginResponseSchema,
   MqttLogEntry,
   SystemStats,
@@ -27,6 +29,7 @@ export type NavTab =
   | 'music'
   | 'bluetooth'
   | 'network'
+  | 'logs'
   | 'settings'
   | 'design-system';
 
@@ -38,6 +41,14 @@ export interface ToastMessage {
   message: string;
 }
 
+export interface TerminalLine {
+  id: number;
+  ts: string;
+  level: 'info' | 'warn' | 'error' | 'cmd';
+  source: string;
+  text: string;
+}
+
 const VALID_TABS = new Set<NavTab>([
   'landing',
   'a429',
@@ -46,6 +57,7 @@ const VALID_TABS = new Set<NavTab>([
   'music',
   'bluetooth',
   'network',
+  'logs',
   'settings',
   'design-system',
 ]);
@@ -76,6 +88,9 @@ interface DashboardState {
   pendingUciCount: number;
   stats: SystemStats | null;
   mqttLogs: MqttLogEntry[];
+  logFiles: LogFileEntry[];
+  logsLoading: boolean;
+  terminalLines: TerminalLine[];
   toast: ToastMessage | null;
 
   setServerUrl: (url: string) => void;
@@ -87,6 +102,12 @@ interface DashboardState {
   setDemoMode: (enabled: boolean) => void;
   showToast: (tone: 'error' | 'success', message: string) => void;
   clearToast: () => void;
+  appendTerminalLine: (level: TerminalLine['level'], source: string, text: string) => void;
+  clearTerminal: () => void;
+  fetchLogFiles: () => Promise<void>;
+  requestLogBundle: (target?: string) => Promise<void>;
+  downloadLogFile: (filename: string) => Promise<void>;
+  runRemoteCommand: (command: string, args: string[], target?: string) => Promise<void>;
   restoreSession: () => Promise<void>;
   login: (username: string, password: string) => Promise<void>;
   logout: () => void;
@@ -136,8 +157,66 @@ let demoPhase: FlightPhase = 'cruise';
 let demoPaused = false;
 let demoTick = 0;
 let toastSeq = 1;
+let terminalSeq = 1;
 let toastTimer: ReturnType<typeof setTimeout> | null = null;
 let wsReconnectHook: (() => void) | null = null;
+
+const DEMO_LOG_FILES: LogFileEntry[] = [
+  { filename: 'system-logs-demo-cruise.log.gz.enc', size_bytes: 912, encrypted: true },
+  { filename: 'system-logs-demo-boot.log.gz.enc', size_bytes: 1248, encrypted: true },
+];
+
+const formatIsoTime = () => new Date().toISOString().slice(11, 23);
+
+const triggerBrowserDownload = (blob: Blob, filename: string) => {
+  if (typeof document === 'undefined' || typeof URL === 'undefined') return;
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+};
+
+const buildDemoEncryptedBlob = (): Blob => {
+  const bytes = new Uint8Array(69);
+  bytes[0] = 0x41;
+  bytes[1] = 0x4c;
+  bytes[2] = 0x47;
+  bytes[3] = 0x45;
+  bytes[4] = 0x01;
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    crypto.getRandomValues(bytes.subarray(5));
+  } else {
+    for (let i = 5; i < bytes.length; i += 1) {
+      bytes[i] = (i * 37 + 19) & 0xff;
+    }
+  }
+  return new Blob([bytes], { type: 'application/octet-stream' });
+};
+
+const simulatedCommandOutput = (command: string, args: string[]): { level: TerminalLine['level']; text: string } => {
+  switch (command) {
+    case 'uptime':
+      return { level: 'info', text: '10:18:04 up 2 days, 4:12, 1 user, load average: 0.14, 0.18, 0.15' };
+    case 'uname':
+      return { level: 'info', text: 'Linux openwrt-pi4 6.6.73 #0 SMP aarch64 GNU/Linux' };
+    case 'df':
+      return { level: 'info', text: 'Filesystem      Size  Used Avail Use% Mounted on\n/dev/root       2.0G  412M  1.6G  21% /' };
+    case 'date':
+      return { level: 'info', text: new Date().toUTCString() };
+    case 'whoami':
+      return { level: 'info', text: 'root' };
+    case 'hostname':
+      return { level: 'info', text: 'openwrt-pi4' };
+    case 'echo':
+      return { level: 'info', text: args.join(' ') };
+    default:
+      return { level: 'error', text: `command '${command}' is not allowlisted` };
+  }
+};
 
 interface PendingUciMutation {
   pkg: string;
@@ -174,7 +253,152 @@ export const useDashboardStore = create<DashboardState>((set, get) => {
     pendingUciCount: 0,
     stats: IS_DEMO_ONLY ? DEMO_SYSTEM_STATS : null,
     mqttLogs: IS_DEMO_ONLY ? DEMO_MQTT_LOGS : [],
+    logFiles: IS_DEMO_ONLY ? [...DEMO_LOG_FILES] : [],
+    logsLoading: false,
+    terminalLines: IS_DEMO_ONLY
+      ? [
+          {
+            id: terminalSeq++,
+            ts: formatIsoTime(),
+            level: 'info',
+            source: 'log-collector',
+            text: 'online (target=local, gzip + AES-256-GCM)',
+          },
+          {
+            id: terminalSeq++,
+            ts: formatIsoTime(),
+            level: 'info',
+            source: 'cmd-runner',
+            text: 'online (target=local, allowlist=date,df,echo,hostname,uname,uptime,whoami)',
+          },
+        ]
+      : [],
     toast: null,
+
+    appendTerminalLine: (level, source, text) => {
+      const entry: TerminalLine = {
+        id: terminalSeq++,
+        ts: formatIsoTime(),
+        level,
+        source,
+        text,
+      };
+      set((s) => ({ terminalLines: [...s.terminalLines, entry].slice(-300) }));
+    },
+
+    clearTerminal: () => set({ terminalLines: [] }),
+
+    fetchLogFiles: async () => {
+      const { demoMode, token, serverUrl, wsConnected, logFiles } = get();
+      if (IS_DEMO_ONLY || (demoMode && !wsConnected) || !token || token === 'demo-token') {
+        if (logFiles.length === 0) {
+          set({ logFiles: [...DEMO_LOG_FILES] });
+        }
+        return;
+      }
+
+      set({ logsLoading: true });
+      try {
+        const res = await fetch(`${serverUrl}/api/logs`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!res.ok) {
+          get().appendTerminalLine('error', 'logs-api', `GET /api/logs failed (${res.status})`);
+          get().showToast('error', `Failed to list logs (${res.status})`);
+          return;
+        }
+        const parsed = LogFilesResponseSchema.safeParse(await res.json());
+        if (!parsed.success) {
+          get().appendTerminalLine('error', 'logs-api', 'Invalid /api/logs response schema');
+          return;
+        }
+        set({ logFiles: parsed.data.files });
+        get().appendTerminalLine('info', 'logs-api', `GET /api/logs -> ${parsed.data.files.length} bundle(s)`);
+      } catch {
+        get().appendTerminalLine('error', 'logs-api', 'Network error fetching /api/logs');
+        get().showToast('error', 'Failed to reach server for system logs.');
+      } finally {
+        set({ logsLoading: false });
+      }
+    },
+
+    requestLogBundle: async (target = 'local') => {
+      const reqId = `ui-${Date.now()}`;
+      const topic = `aircraft/logs/request/${target}`;
+      const payload = JSON.stringify({ req_id: reqId, lines: 200 });
+      if (IS_DEMO_ONLY || (get().demoMode && !get().wsConnected) || !get().token || get().token === 'demo-token') {
+        const filename = `system-logs-${reqId}.log.gz.enc`;
+        const entry: LogFileEntry = { filename, size_bytes: 912, encrypted: true };
+        set((s) => ({ logFiles: [entry, ...s.logFiles] }));
+        get().appendTerminalLine('info', topic, payload);
+        get().appendTerminalLine(
+          'info',
+          `aircraft/logs/ready/${reqId}`,
+          JSON.stringify({ req_id: reqId, target, ok: true, filename, size_bytes: 912, compressed: true, encrypted: true }),
+        );
+        get().showToast('success', `Generated encrypted bundle ${filename}`);
+        return;
+      }
+
+      get().appendTerminalLine('info', topic, payload);
+      await get().publishMqtt(topic, payload, false);
+      await get().fetchLogFiles();
+    },
+
+    downloadLogFile: async (filename) => {
+      const { demoMode, wsConnected, token, serverUrl } = get();
+      if (IS_DEMO_ONLY || (demoMode && !wsConnected) || !token || token === 'demo-token') {
+        const blob = buildDemoEncryptedBlob();
+        triggerBrowserDownload(blob, filename);
+        get().appendTerminalLine(
+          'info',
+          'download',
+          `Downloaded ${filename} (${blob.size} bytes, magic=ALGE, AES-256-GCM)`,
+        );
+        get().showToast('success', `Downloaded encrypted bundle ${filename}`);
+        return;
+      }
+
+      try {
+        const res = await fetch(`${serverUrl}/api/logs/${encodeURIComponent(filename)}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!res.ok) {
+          get().appendTerminalLine('error', 'download', `GET /api/logs/${filename} failed (${res.status})`);
+          get().showToast('error', `Log download failed (${res.status})`);
+          return;
+        }
+        const blob = await res.blob();
+        triggerBrowserDownload(blob, filename);
+        get().appendTerminalLine(
+          'info',
+          'download',
+          `Downloaded ${filename} (${blob.size} bytes${filename.endsWith('.log.gz.enc') ? ', encrypted' : ''})`,
+        );
+        get().showToast('success', `Downloaded ${filename}`);
+      } catch {
+        get().appendTerminalLine('error', 'download', `Network error downloading ${filename}`);
+        get().showToast('error', 'Network error downloading log bundle.');
+      }
+    },
+
+    runRemoteCommand: async (command, args, target = 'local') => {
+      const cleanCmd = command.trim();
+      if (!cleanCmd) return;
+      const rendered = [cleanCmd, ...args].join(' ');
+      get().appendTerminalLine('cmd', `cmd:${target}`, `$ ${rendered}`);
+      if (IS_DEMO_ONLY || (get().demoMode && !get().wsConnected) || !get().token || get().token === 'demo-token') {
+        const sim = simulatedCommandOutput(cleanCmd, args);
+        get().appendTerminalLine(sim.level, `cmd-runner:${target}`, sim.text);
+        return;
+      }
+      const reqId = `cmd-${Date.now()}`;
+      await get().publishMqtt(
+        `aircraft/cmd/exec/${target}`,
+        JSON.stringify({ req_id: reqId, command: cleanCmd, args }),
+        false,
+      );
+    },
 
     showToast: (tone, message) => {
       if (toastTimer) clearTimeout(toastTimer);
@@ -201,6 +425,9 @@ export const useDashboardStore = create<DashboardState>((set, get) => {
         }
       }
       set({ activeTab: tab });
+      if (tab === 'logs') {
+        void get().fetchLogFiles();
+      }
     },
 
     toggleSidebar: () => set((s) => ({ sidebarOpen: !s.sidebarOpen })),
@@ -592,6 +819,22 @@ export const useDashboardStore = create<DashboardState>((set, get) => {
               set({ stats: evt.data });
             } else if (evt.type === 'mqtt_message') {
               set((s) => ({ mqttLogs: [evt.data, ...s.mqttLogs].slice(0, 80) }));
+              const topic = evt.data.topic;
+              if (
+                topic.startsWith('aircraft/cmd/output/') ||
+                topic.startsWith('aircraft/cmd/result/') ||
+                topic.startsWith('aircraft/logs/ready/') ||
+                topic.startsWith('aircraft/system/health/')
+              ) {
+                const level: TerminalLine['level'] = topic.startsWith('aircraft/cmd/result/') &&
+                  evt.data.payload.includes('"ok":false')
+                  ? 'error'
+                  : 'info';
+                get().appendTerminalLine(level, topic, evt.data.payload);
+                if (topic.startsWith('aircraft/logs/ready/')) {
+                  void get().fetchLogFiles();
+                }
+              }
             }
           } catch {
             return;

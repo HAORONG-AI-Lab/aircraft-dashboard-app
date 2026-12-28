@@ -13,6 +13,7 @@ import {
   Plane,
   SlidersHorizontal,
   Sun,
+  Terminal,
   User,
   Wifi,
 } from 'lucide-react';
@@ -22,6 +23,7 @@ import { Button, IconButton, Modal, StatusPill, TextField } from './components/u
 import { A429Page } from './pages/A429Page';
 import { BluetoothPage, CabinPage, LandingPage, MusicPage } from './pages/CockpitPages';
 import { DesignSystemPage } from './pages/DesignSystemPage';
+import { LogsPage } from './pages/LogsPage';
 import { NetworkPage } from './pages/NetworkPage';
 import { PassengerPage } from './pages/PassengerPage';
 import { SettingsPage } from './pages/SettingsPage';
@@ -50,6 +52,7 @@ const NAV_GROUPS: {
     label: 'System',
     items: [
       { id: 'network', label: 'Network', icon: <Wifi className="h-[18px] w-[18px]" /> },
+      { id: 'logs', label: 'Logs & Terminal', icon: <Terminal className="h-[18px] w-[18px]" /> },
       { id: 'settings', label: 'UCI & MQTT', icon: <SlidersHorizontal className="h-[18px] w-[18px]" /> },
       { id: 'design-system', label: 'Design System', icon: <Palette className="h-[18px] w-[18px]" /> },
     ],
@@ -66,6 +69,7 @@ const PAGE_TITLES: Record<NavTab, string> = {
   music: 'Cabin Audio',
   bluetooth: 'Bluetooth Devices',
   network: 'OpenWrt Network',
+  logs: 'System Logs & Terminal',
   settings: 'UCI & MQTT Settings',
   'design-system': 'Design System',
 };
@@ -414,6 +418,7 @@ export function App() {
             {currentTab === 'music' && <MusicPage />}
             {currentTab === 'bluetooth' && <BluetoothPage />}
             {currentTab === 'network' && <NetworkPage />}
+            {currentTab === 'logs' && <LogsPage />}
             {currentTab === 'settings' && <SettingsPage />}
             {currentTab === 'design-system' && <DesignSystemPage />}
           </ErrorBoundary>

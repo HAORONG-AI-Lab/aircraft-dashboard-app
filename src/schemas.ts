@@ -132,6 +132,17 @@ export const LoginResponseSchema = z.object({
   user: UserInfoSchema,
 }) satisfies z.ZodType<JsonWire<GenLoginResponse>>;
 
+export const LogFileEntrySchema = z.object({
+  filename: z.string(),
+  size_bytes: z.number(),
+  encrypted: z.boolean().default(false),
+});
+
+export const LogFilesResponseSchema = z.object({
+  count: z.number(),
+  files: z.array(LogFileEntrySchema),
+});
+
 export type UciSection = z.infer<typeof UciSectionSchema>;
 export type UciPackage = z.infer<typeof UciPackageSchema>;
 export type UciAck = z.infer<typeof UciAckSchema>;
@@ -144,3 +155,4 @@ export type MqttLogEntry = z.infer<typeof MqttLogEntrySchema>;
 export type UserRole = z.infer<typeof UserRoleSchema>;
 export type UserInfo = z.infer<typeof UserInfoSchema>;
 export type WsEvent = z.infer<typeof WsEventSchema>;
+export type LogFileEntry = z.infer<typeof LogFileEntrySchema>;

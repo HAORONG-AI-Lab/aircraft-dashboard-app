@@ -34,6 +34,12 @@
 - **Driving it (stable selectors / ARIA):** Form controls use `TextField` / `Select`; explicit `Save Wi-Fi`, `Save LAN`, `Save DHCP`, `Save Changes`.
 - **Gotchas:** Sensitive packages (`wireless`, `network`, `dhcp`, `firewall`, `system`) require `AuthUser` on the backend.
 
+### 5. System Logs & Terminal (`logs`)
+- **Sub-features:** Trigger encrypted log bundle generation (`aircraft/logs/request/local`), list `.log.gz.enc` bundles with `AES-256-GCM` badge, download binary encrypted bundles (`GET /api/logs/{filename}`), and inspect live logs, MQTT traffic, and allowlisted remote commands (`aircraft/cmd/exec/local`) inside a dark monospace terminal viewport.
+- **How to get to it:** Sidebar button `Logs & Terminal` (requires sign-in).
+- **Driving it (stable selectors / ARIA):** `Generate Encrypted Log`, `Refresh`, `Download .enc`, filter tabs (`All` / `Logs` / `MQTT` / `Cmd`), search input, quick command buttons (`uptime`, `uname -a`, `df -h`, `date`, `whoami`, `hostname`), command input form.
+- **Gotchas:** Downloaded `.log.gz.enc` files stay encrypted in transit and on disk; decrypt offline with `log-collector --decrypt`.
+
 ## Native / IPC Boundaries (Tauri v2)
 - `src-tauri/src/main.rs` currently wraps the SPA (`dist/`) with a minimal shell (`get_app_info`). All device/API communication flows over HTTPS/WSS to `dashboard-server`.
 - Backend TypeScript contracts live in `src/generated/` (synced from `../aircraft-dashboard/contracts/` via `./scripts/sync-contracts.sh`).
