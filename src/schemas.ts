@@ -31,6 +31,7 @@ export const UciSectionSchema = z.object({
 
 export const UciPackageSchema = z.object({
   name: z.string(),
+  version: z.number().default(0),
   sections: z.array(UciSectionSchema),
 }) satisfies z.ZodType<JsonWire<GenUciPackage>>;
 

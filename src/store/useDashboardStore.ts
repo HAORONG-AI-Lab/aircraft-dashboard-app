@@ -796,7 +796,13 @@ export const useDashboardStore = create<DashboardState>((set, get) => {
                 useTelemetryStore.getState().pushFrame(evt.data);
               }
             } else if (evt.type === 'uci_updated') {
-              set((s) => ({ uci: { ...s.uci, [evt.data.name]: evt.data } }));
+              set((s) => {
+                const cur = s.uci[evt.data.name];
+                if (cur && evt.data.version > 0 && evt.data.version < cur.version) {
+                  return s;
+                }
+                return { uci: { ...s.uci, [evt.data.name]: evt.data } };
+              });
             } else if (evt.type === 'uci_ack') {
               const pending = pendingUciMutations.get(evt.data.req_id);
               if (pending) {

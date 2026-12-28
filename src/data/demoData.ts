@@ -119,6 +119,7 @@ export const DEMO_SYSTEM_STATS: SystemStats = {
 export const DEMO_UCI: Record<string, UciPackage> = {
   system: {
     name: 'system',
+    version: 1,
     sections: [
       {
         section_type: 'system',
@@ -148,6 +149,7 @@ export const DEMO_UCI: Record<string, UciPackage> = {
   },
   lights: {
     name: 'lights',
+    version: 1,
     sections: [
       {
         section_type: 'zone',
@@ -181,6 +183,7 @@ export const DEMO_UCI: Record<string, UciPackage> = {
   },
   ac: {
     name: 'ac',
+    version: 1,
     sections: [
       {
         section_type: 'zone',
@@ -207,6 +210,7 @@ export const DEMO_UCI: Record<string, UciPackage> = {
   },
   music: {
     name: 'music',
+    version: 1,
     sections: [
       {
         section_type: 'track',
@@ -233,6 +237,7 @@ export const DEMO_UCI: Record<string, UciPackage> = {
   },
   network: {
     name: 'network',
+    version: 1,
     sections: [
       {
         section_type: 'interface',
@@ -252,6 +257,7 @@ export const DEMO_UCI: Record<string, UciPackage> = {
   },
   wireless: {
     name: 'wireless',
+    version: 1,
     sections: [
       {
         section_type: 'wifi-device',
@@ -271,6 +277,7 @@ export const DEMO_UCI: Record<string, UciPackage> = {
   },
   dhcp: {
     name: 'dhcp',
+    version: 1,
     sections: [
       {
         section_type: 'dhcp',
@@ -283,6 +290,7 @@ export const DEMO_UCI: Record<string, UciPackage> = {
   },
   firewall: {
     name: 'firewall',
+    version: 1,
     sections: [
       {
         section_type: 'zone',
