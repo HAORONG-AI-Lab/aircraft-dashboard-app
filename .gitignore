@@ -22,3 +22,4 @@ src-tauri/gen/
 .guardrails/verify-launch.log
 .guardrails/log.jsonl
 test-results/
+.guardrails/last-check.log

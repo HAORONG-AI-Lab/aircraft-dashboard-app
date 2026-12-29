@@ -1,18 +1,16 @@
 {
   "version": 1,
+  "cliVersion": "0.6.1",
+  "kind": "ui",
   "stack": "tauri",
-  "strictReact": true,
+  "strictReact": false,
   "burnIn": true,
-  "tools": [
-    "antigravity",
-    "cursor",
-    "claude",
-    "copilot"
-  ],
+  "tools": ["antigravity", "cursor", "claude", "copilot"],
   "files": {
     "AGENTS.md": {
-      "hash": "4c246a031efb928b713f3e5ea789bb3589bb9d00a039bd4554f53c9e8ca9cfcf",
-      "kind": "block"
+      "hash": "522e23d103f78117484807cd5037baeedf3f52a54ff4c8b0b0b8089e3602ec56",
+      "kind": "block",
+      "formattedHash": "1d9940dde02f2878c8caf054153a57b0b6b59876da85dc219e4be7705f121804"
     },
     ".guardrails/BACKGROUND.md": {
       "hash": "826a87b48417176b5312b50152ccad0213e1edb1ea3f1e87ad52eab8ca70115e",
@@ -107,8 +105,9 @@
       "kind": "managed"
     },
     "eslint.config.guardrails.mjs": {
-      "hash": "462f414625e8bfb9fe69bf38c4f38f9ecc0f0c4822f1db4fc6476b0a68904305",
-      "kind": "managed"
+      "hash": "d4c3b5a470a0ff91ff103fccc4e18362e34c7db80249bd125751ab5da56f315a",
+      "kind": "managed",
+      "formattedHash": "1344bccfe16606b218715db1b2a4c45888fe6930cd159a881d4c8a83fbe2d2cd"
     },
     "scripts/verify.mjs": {
       "hash": "4d583709c4b4e52895043733a91018991344b7955f84a8658f3c425b810790fe",
