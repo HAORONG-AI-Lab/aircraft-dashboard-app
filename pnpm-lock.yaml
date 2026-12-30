@@ -49,8 +49,8 @@ importers:
         specifier: ^5.0.0
         version: 5.2.0(vite@8.4.6(jiti@2.7.0))
       guard-ai:
-        specifier: 0.6.1
-        version: 0.6.1(jiti@2.7.0)(tsrs@7.1.0)
+        specifier: 0.8.1
+        version: 0.8.1(jiti@2.7.0)(tsrs@7.1.0)
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -1430,9 +1430,9 @@ packages:
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
 
-  guard-ai@0.6.1:
-    resolution: {integrity: sha512-abJLE/SxUWSy0aqGyEp+lETZfCFpfe9DxtQbxzA8BGOGQcNCjE92ceNm761PEmGhSE2lMbekJycCP7hkO5e4Vw==}
-    engines: {node: '>=18'}
+  guard-ai@0.8.1:
+    resolution: {integrity: sha512-NuIknZ06LHr8kDIqjtiCQ+ZeNBYOQ2n29xUu8oI1eZVypR/C40aw6uak5/eEtsjFakTuZwF2UMHfL6NhJJmnrg==}
+    engines: {node: '>=20.19.0'}
     hasBin: true
 
   hashery@1.5.1:
@@ -3080,7 +3080,7 @@ snapshots:
 
   graceful-fs@4.2.12: {}
 
-  guard-ai@0.6.1(jiti@2.7.0)(tsrs@7.1.0):
+  guard-ai@0.8.1(jiti@2.7.0)(tsrs@7.1.0):
     dependencies:
       '@clack/prompts': 1.9.0
       '@typescript-eslint/parser': 8.77.0(eslint@10.17.0(jiti@2.7.0))(tsrs@7.1.0)(typescript@6.0.3)

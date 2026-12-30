@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "cliVersion": "0.6.1",
+  "cliVersion": "0.8.1",
   "kind": "ui",
   "stack": "tauri",
   "strictReact": false,
@@ -8,16 +8,17 @@
   "tools": ["antigravity", "cursor", "claude", "copilot"],
   "files": {
     "AGENTS.md": {
-      "hash": "522e23d103f78117484807cd5037baeedf3f52a54ff4c8b0b0b8089e3602ec56",
+      "hash": "9422780819ec24f256e6c5e21554bb9c32df8a9e6a26e2a1cf52f660be9286b6",
       "kind": "block",
-      "formattedHash": "1d9940dde02f2878c8caf054153a57b0b6b59876da85dc219e4be7705f121804"
+      "formattedHash": "461c6c56ef745280da1bac19b0396e5a676511488ece9f0ea8a077bf1b9c8f73"
     },
     ".guardrails/BACKGROUND.md": {
-      "hash": "826a87b48417176b5312b50152ccad0213e1edb1ea3f1e87ad52eab8ca70115e",
-      "kind": "managed"
+      "hash": "ba2b15de416812e31a43e4a713cb92d97b0c9967ee5d7ab5ad0c21d3d543365f",
+      "kind": "managed",
+      "formattedHash": "e417e50ca4d3696b5cccaf324477fd2c52ddab4466a283999f82800afdce071c"
     },
     ".cursor/rules/ui-guardrails.mdc": {
-      "hash": "5cb4de169f8290ec563095037404f151b90f7ecc5e453d00fcf8f1a8bf2f84d3",
+      "hash": "72620da2558492c572fead9919bdbd2485542501508ef1f1a3353a1eb4f3097b",
       "kind": "managed"
     },
     ".cursor/skills/no-prose/SKILL.md": {
@@ -29,8 +30,9 @@
       "kind": "managed"
     },
     ".cursor/skills/create-verification-skill/SKILL.md": {
-      "hash": "f992824061cfe6db2d910e5841050c605b024020b9c0c02ce90101f1a2c0b5e9",
-      "kind": "managed"
+      "hash": "074dfc08c57ce07b9c1634be341f828d668fa3328f2ff7b387ab9fb6a3ed531f",
+      "kind": "managed",
+      "formattedHash": "78765789ac97ffa8fa0afe49eb04776b99ceb302b529b9ee4d0c0dcb5d87d61f"
     },
     ".cursor/skills/shift-left/SKILL.md": {
       "hash": "3fffb21ccd89125cfab4e594906a324156799f5259649ce76eab99dabaf42a12",
@@ -45,8 +47,9 @@
       "kind": "managed"
     },
     "CLAUDE.md": {
-      "hash": "bd7877799da584776d36cea7bedf2e264ffff0f692bd52ed55a14c38046635c1",
-      "kind": "block"
+      "hash": "eebdec316f72de97ffc035261ae4995dc53df04fd384b6ad2c16ad86dfb7e8d1",
+      "kind": "block",
+      "formattedHash": "6ea616849ad4e24d73cc39ee645b444f423078c7e17288d658034b2adf464d27"
     },
     ".claude/commands/no-prose.md": {
       "hash": "208ee29daddf8fe899bb17f094e13725c64e1302478854b5b0ac1bbe70d152e4",
@@ -57,8 +60,9 @@
       "kind": "managed"
     },
     ".claude/commands/create-verification-skill.md": {
-      "hash": "f992824061cfe6db2d910e5841050c605b024020b9c0c02ce90101f1a2c0b5e9",
-      "kind": "managed"
+      "hash": "074dfc08c57ce07b9c1634be341f828d668fa3328f2ff7b387ab9fb6a3ed531f",
+      "kind": "managed",
+      "formattedHash": "78765789ac97ffa8fa0afe49eb04776b99ceb302b529b9ee4d0c0dcb5d87d61f"
     },
     ".claude/commands/shift-left.md": {
       "hash": "3fffb21ccd89125cfab4e594906a324156799f5259649ce76eab99dabaf42a12",
@@ -73,36 +77,9 @@
       "kind": "managed"
     },
     ".github/copilot-instructions.md": {
-      "hash": "366228ca0533e525f6e5499c0f11a21a7c2b8248ecf68c672a0732150b456c17",
-      "kind": "block"
-    },
-    ".github/prompts/no-prose.prompt.md": {
-      "hash": "208ee29daddf8fe899bb17f094e13725c64e1302478854b5b0ac1bbe70d152e4",
-      "kind": "managed"
-    },
-    ".github/prompts/no-comments.prompt.md": {
-      "hash": "d7dce1261393d336c295d57d0e162d07126a1841cb67fb7e4cd0f9d761333b70",
-      "kind": "managed"
-    },
-    ".github/prompts/create-verification-skill.prompt.md": {
-      "hash": "f992824061cfe6db2d910e5841050c605b024020b9c0c02ce90101f1a2c0b5e9",
-      "kind": "managed"
-    },
-    ".github/prompts/shift-left.prompt.md": {
-      "hash": "3fffb21ccd89125cfab4e594906a324156799f5259649ce76eab99dabaf42a12",
-      "kind": "managed"
-    },
-    ".github/prompts/intent-compete.prompt.md": {
-      "hash": "db5c7fe016c66c29b09b3bd80cf732f7e76fa3f8f7f1a6b82c50a2ed2a870f38",
-      "kind": "managed"
-    },
-    ".github/prompts/statechart.prompt.md": {
-      "hash": "fd42896a2170203ca31b32e29f58053e4ed84cece1e40e31a6ace5a81b069b6f",
-      "kind": "managed"
-    },
-    ".guardrails/eslint-plugin-ui-guardrails.mjs": {
-      "hash": "b92b4c9e6619a9411e46a604d0555e619a29dce2908038d12fdaae74f9658460",
-      "kind": "managed"
+      "hash": "2c0207112be497dce6153928dcd4ec9fb3855b9f75f0297b83d39a98d5fe6eaa",
+      "kind": "block",
+      "formattedHash": "a0553b64a883dba636d3d0414d2769f3ad9161b0d4026edaa99f83c367e0036d"
     },
     "eslint.config.guardrails.mjs": {
       "hash": "d4c3b5a470a0ff91ff103fccc4e18362e34c7db80249bd125751ab5da56f315a",
@@ -130,8 +107,9 @@
       "kind": "managed"
     },
     ".agents/skills/create-verification-skill/SKILL.md": {
-      "hash": "f992824061cfe6db2d910e5841050c605b024020b9c0c02ce90101f1a2c0b5e9",
-      "kind": "managed"
+      "hash": "074dfc08c57ce07b9c1634be341f828d668fa3328f2ff7b387ab9fb6a3ed531f",
+      "kind": "managed",
+      "formattedHash": "78765789ac97ffa8fa0afe49eb04776b99ceb302b529b9ee4d0c0dcb5d87d61f"
     },
     ".agents/skills/shift-left/SKILL.md": {
       "hash": "3fffb21ccd89125cfab4e594906a324156799f5259649ce76eab99dabaf42a12",
@@ -143,6 +121,30 @@
     },
     ".agents/skills/statechart/SKILL.md": {
       "hash": "fd42896a2170203ca31b32e29f58053e4ed84cece1e40e31a6ace5a81b069b6f",
+      "kind": "managed"
+    },
+    ".agents/skills/execute/SKILL.md": {
+      "hash": "fd631edae4fff7353aa399a959834d7e293ffaf9411f073c55da5a516baea0dc",
+      "kind": "managed"
+    },
+    ".agents/skills/quality/SKILL.md": {
+      "hash": "1885ae876e1fa074d67333eb56ab13a9ade4b0bae160fa362bc76e289af4fdc6",
+      "kind": "managed"
+    },
+    ".cursor/skills/execute/SKILL.md": {
+      "hash": "fd631edae4fff7353aa399a959834d7e293ffaf9411f073c55da5a516baea0dc",
+      "kind": "managed"
+    },
+    ".cursor/skills/quality/SKILL.md": {
+      "hash": "1885ae876e1fa074d67333eb56ab13a9ade4b0bae160fa362bc76e289af4fdc6",
+      "kind": "managed"
+    },
+    ".claude/commands/execute.md": {
+      "hash": "fd631edae4fff7353aa399a959834d7e293ffaf9411f073c55da5a516baea0dc",
+      "kind": "managed"
+    },
+    ".claude/commands/quality.md": {
+      "hash": "1885ae876e1fa074d67333eb56ab13a9ade4b0bae160fa362bc76e289af4fdc6",
       "kind": "managed"
     }
   }
